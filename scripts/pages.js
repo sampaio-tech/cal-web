@@ -57,6 +57,15 @@ const assets = [
 ];
 mkdirSync(root, { recursive: true });
 for (const file of assets) copyFileSync(input + file, root + "/" + file);
+const revision = createHash("sha256");
+for (const file of assets)
+  revision.update(file).update(readFileSync(input + file));
+const release = revision.digest("hex").slice(0, 16);
+const versioned = (html) =>
+  html.replace(
+    /(href|src)="\/cal-web\/([\w.-]+\.(?:css|js|svg))"/g,
+    (_, attr, file) => attr + '="/cal-web/' + file + "?v=" + release + '"',
+  );
 let count = 0;
 const seen = [];
 const index = JSON.parse(read("catalog/markets.json"));
@@ -96,14 +105,16 @@ function check(node) {
 for (const path of readdirSync(input, { recursive: true }).filter((x) =>
   x.endsWith("index.html"),
 )) {
-  const html = read(path)
-    .replaceAll("http://localhost:8080", origin)
-    .replaceAll('href="/', 'href="' + base)
-    .replaceAll('src="/', 'src="' + base)
-    .replace(
-      'name="robots" content="noindex"',
-      'name="robots" content="noindex, nofollow"',
-    );
+  const html = versioned(
+    read(path)
+      .replaceAll("http://localhost:8080", origin)
+      .replaceAll('href="/', 'href="' + base)
+      .replaceAll('src="/', 'src="' + base)
+      .replace(
+        'name="robots" content="noindex"',
+        'name="robots" content="noindex, nofollow"',
+      ),
+  );
   assert.ok(html.includes('name="robots" content="noindex, nofollow"'));
   assert.ok(
     html.includes(
@@ -114,6 +125,7 @@ for (const path of readdirSync(input, { recursive: true }).filter((x) =>
     html,
     /localhost|partner_only|unverified|sitemap\.xml|127\.0\.0\.1|file:\/\//,
   );
+  assert.match(html, /editorial\.css\?v=[0-9a-f]{16}/);
   check(parse(html));
   write(path, html);
   count++;

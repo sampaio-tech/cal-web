@@ -257,7 +257,7 @@ button:active {
   padding: clamp(18px, 3vw, 36px);
   border-radius: 10px;
 }
-input,
+input:where(:not([type="radio"], [type="checkbox"])),
 select {
   border: 1px solid #858585;
   border-radius: 7px;
@@ -265,7 +265,7 @@ select {
   padding: 12px;
   min-width: 0;
 }
-input:focus,
+input:where(:not([type="radio"], [type="checkbox"])):focus,
 select:focus {
   border-color: black;
 }
@@ -878,7 +878,7 @@ button:disabled,
   border-block-start: 1px solid var(--line);
   padding-top: 24px;
 }
-input,
+input:where(:not([type="radio"], [type="checkbox"])),
 select,
 .food .filters select {
   background-color: var(--wash);
@@ -891,22 +891,22 @@ select,
   margin-top: 8px;
   font-size: 16px;
 }
-input:hover,
+input:where(:not([type="radio"], [type="checkbox"])):hover,
 select:hover {
   background-color: #e8e8e8;
 }
-input:focus,
+input:where(:not([type="radio"], [type="checkbox"])):focus,
 select:focus {
   border-color: var(--ink);
   outline: none;
 }
-input[aria-invalid="true"],
+input:where(:not([type="radio"], [type="checkbox"]))[aria-invalid="true"],
 .food input[aria-invalid="true"],
-input:user-invalid {
+input:where(:not([type="radio"], [type="checkbox"])):user-invalid {
   border-color: var(--negative);
   outline: none;
 }
-input:disabled,
+input:where(:not([type="radio"], [type="checkbox"])):disabled,
 select:disabled {
   background-color: var(--disabled);
   color: var(--inactive);
@@ -1011,7 +1011,11 @@ input[type="search"]::-webkit-search-cancel-button {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='%23545454'/%3E%3Cpath stroke='white' stroke-width='2' d='m9 9 6 6m0-6-6 6'/%3E%3C/svg%3E")
     center/contain no-repeat;
 }
-main :is(input, select):focus-visible {
+main
+  :is(
+    input:where(:not([type="radio"], [type="checkbox"])),
+    select
+  ):focus-visible {
   outline: none;
   border-color: var(--ink);
   box-shadow: none;
@@ -1082,7 +1086,11 @@ main input:is([aria-invalid="true"], :user-invalid):focus-visible {
     appearance: auto;
     background-image: none;
   }
-  main :is(input, select):focus-visible {
+  main
+    :is(
+      input:where(:not([type="radio"], [type="checkbox"])),
+      select
+    ):focus-visible {
     outline: 2px solid Highlight;
   }
 }
@@ -1217,6 +1225,7 @@ main input:is([aria-invalid="true"], :user-invalid):focus-visible {
   margin-top: 0;
 }
 .units legend {
+  line-height: 24px;
   padding: 0;
   font-weight: 600;
 }
@@ -1230,8 +1239,10 @@ main input:is([aria-invalid="true"], :user-invalid):focus-visible {
 }
 .units label {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   flex: 1;
   min-height: 48px;
   text-align: center;
@@ -1241,15 +1252,30 @@ main input:is([aria-invalid="true"], :user-invalid):focus-visible {
   border-radius: 12px;
   font-weight: 500;
 }
-.units input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
+.units input[type="radio"] {
+  appearance: none;
+  position: static;
+  width: 18px;
+  height: 18px;
+  flex: none;
   margin: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
-  opacity: 0;
+}
+.units input[type="radio"]:checked {
+  box-shadow: inset 0 0 0 3px var(--ink);
+  background: white;
+}
+.units input[type="radio"]:focus {
+  outline: none;
+}
+@media (forced-colors: active) {
+  .units input[type="radio"] {
+    appearance: auto;
+  }
 }
 .units label:hover {
   background: var(--accent);
@@ -1270,6 +1296,7 @@ main input:is([aria-invalid="true"], :user-invalid):focus-visible {
   scroll-margin: 24px;
 }
 .estimate h3 {
+  font-weight: 600;
   font-size: 18px;
   line-height: 24px;
   margin: 0 0 16px;
@@ -1338,4 +1365,34 @@ main input:is([aria-invalid="true"], :user-invalid):focus-visible {
   .units label:has(:checked) {
     border: 2px solid Highlight;
   }
+}
+
+:root {
+  accent-color: var(--ink);
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.09);
+}
+::selection {
+  background: #dadada;
+  color: #000;
+}
+input,
+select {
+  caret-color: var(--ink);
+}
+.parameters label:not([hidden]):not(.units label) {
+  margin-block-start: 20px;
+}
+.parameters > label:first-child:not([hidden]) {
+  margin-block-start: 0;
+}
+.estimate output:not(:empty) {
+  display: grid;
+  gap: 12px;
+}
+.estimate output .comparison,
+.estimate output strong {
+  margin-block: 0;
+}
+.estimate output .milestone {
+  margin-block: 4px;
 }

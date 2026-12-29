@@ -176,7 +176,7 @@ label {
   display: block;
   margin-top: 18px;
 }
-input,
+input:where(:not([type="radio"], [type="checkbox"])),
 select {
   display: block;
   width: 100%;

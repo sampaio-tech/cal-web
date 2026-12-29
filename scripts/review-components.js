@@ -38,16 +38,49 @@ try {
       await page.setViewportSize({ width, height: 900 });
       let count = 0;
       for (const f of files) {
-        if (
-          [320, 768].includes(width) &&
-          !/(recipes|receitas|exercises|exercicios|^index)/.test(f)
-        )
-          continue;
         await page.goto(base + f);
+        if (f.endsWith("/faixa-de-peso/index.html")) {
+          await page.locator("input[value=metric]").focus();
+          await page.keyboard.press("ArrowRight");
+          assert.ok(await page.locator("input[value=imperial]").isChecked());
+          await page.keyboard.press("ArrowLeft");
+          await page
+            .locator(".panel")
+            .screenshot({ path: output + "/Weight" + width + ".png" });
+        }
         await page.evaluate(() => document.fonts.ready);
         const check = await page.evaluate(() => {
           const rect = (n) => n.getBoundingClientRect();
           const problems = [];
+          for (const radio of document.querySelectorAll("input[type=radio]")) {
+            const r = rect(radio),
+              l = rect(radio.closest("label"));
+            if (
+              r.width !== 18 ||
+              r.height !== 18 ||
+              l.height < 48 ||
+              Math.abs(r.y + r.height / 2 - l.y - l.height / 2) > 1
+            )
+              problems.push(["radio", r.width, r.height, l.height]);
+          }
+          const estimate = document.querySelector(".estimate");
+          if (estimate) {
+            const button = rect(document.querySelector(".parameters button")),
+              box = rect(estimate);
+            if (
+              (innerWidth <= 760
+                ? box.top - button.bottom
+                : box.left - button.right) < 23
+            )
+              problems.push(["result gap", box.top - button.bottom]);
+          }
+          for (const n of document.querySelectorAll(
+            "select,input:not([type=radio],[type=checkbox])",
+          )) {
+            if (rect(n).height && rect(n).height < 48)
+              problems.push(["small control", n.name, rect(n).height]);
+          }
+
           if (document.documentElement.scrollWidth > innerWidth)
             problems.push("overflow");
           for (const n of document.querySelectorAll("svg,img")) {
