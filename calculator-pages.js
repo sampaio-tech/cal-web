@@ -1,11 +1,38 @@
 import { fitnessPages } from "./locales/fitness.js";
 import { nutritionPages } from "./locales/nutrition.js";
-export const calculatorPages = [...nutritionPages, ...fitnessPages].map(
-  (page) => ({
-    ...page,
-    family: fitnessPages.includes(page) ? "fitness" : "nutrition",
-    path: "/calculadoras/" + page.slug + "/",
-  }),
+import { clinicalTools } from "./locales/clinical.js";
+import { healthPages } from "./locales/health.js";
+const calendar = clinicalTools.map((tool) => ({
+  ...tool,
+  scope: tool.paragraphs.at(-1),
+  paragraphs: tool.paragraphs.slice(0, -1),
+  labels: {
+    period: "Início da menstruação",
+    asOf: "Data de referência",
+    lower: "Limite inferior",
+    upper: "Limite superior",
+    conception: "Fecundação estimada",
+    due: "Previsão de parto",
+    next: "Próximo início estimado",
+    ovulation: "Ovulação estimada",
+    windowStart: "Início estimado",
+    windowEnd: "Fim estimado",
+  },
+  errors: { invalid: "Confira as datas e os valores." },
+}));
+const collections = {
+  nutrition: nutritionPages,
+  fitness: fitnessPages,
+  calendar,
+  health: healthPages,
+};
+export const calculatorPages = Object.entries(collections).flatMap(
+  ([family, pages]) =>
+    pages.map((page) => ({
+      ...page,
+      family,
+      path: "/calculadoras/" + page.slug + "/",
+    })),
 );
 
 function input(field) {

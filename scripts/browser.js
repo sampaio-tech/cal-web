@@ -49,6 +49,7 @@ try {
       const result = page.locator("output");
       assert.match(await result.innerText(), /23,02.*Peso saudável/);
       assert.match(await result.innerText(), /IMC Prime 0,92.*ponderal 13,15/);
+      assert.equal(await result.locator(".category-scale .current").count(), 1);
       await check("result");
       await page.getByLabel("Idade em anos completos").fill("19");
       assert.equal(await result.innerText(), "");
@@ -68,6 +69,7 @@ try {
       await page.getByRole("button").click();
       assert.match(await result.innerText(), /05:00 min\/km/);
       assert.ok(await page.locator("[name=pace]").isHidden());
+      assert.match(await result.innerText(), /00:12:30/);
       await check("pace");
       await page.getByLabel("Quero calcular").selectOption("distance");
       await page.locator('[name="pace"]').fill("05:00");

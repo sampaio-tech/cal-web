@@ -20,7 +20,15 @@ test("only implemented public tools have indexable documents", () => {
     manifest.version,
   );
   const catalog = JSON.parse(payload);
-  assert.equal(catalog.tools.length, 16);
+  assert.equal(catalog.tools.length, 27);
+  assert.equal(new Set(catalog.tools.map((tool) => tool.path)).size, 27);
+  assert.equal(new Set(catalog.tools.map((tool) => tool.id)).size, 27);
+  for (const tool of catalog.tools) {
+    const html = read(tool.path + "index.html");
+    assert.ok(read("/index.html").includes('href="' + tool.path + '"'));
+    assert.doesNotMatch(html, /undefined|NaN/);
+    assert.match(html, /https:\/\//);
+  }
   for (const path of ["/", ...catalog.tools.map((tool) => tool.path)]) {
     const page = read(path + "index.html");
     const canonical = page.match(/rel="canonical" href="([^"]+)"/)[1];

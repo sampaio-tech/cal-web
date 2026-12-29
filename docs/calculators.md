@@ -22,3 +22,23 @@ The seven fitness pages use adults aged at least 20 outside pregnancy. Supported
 Deurenberg et al. (1991, PMID 2043597) provide the adult regression for body fat. Fat-free mass is the residual, not measured muscle. Extrapolation beyond the observed age and index envelope is blocked. For activity, the 2024 adult Compendium provides the standard MET convention. The user supplies an intensity. The gross total includes resting expenditure. Brzycki estimates are restricted to one through ten repetitions with the decimal coefficients printed by the Royal College of Physicians. Tanaka et al. (PMID 11153730) supply predicted maximal rate. AHA percentages use this unrounded estimate, so the illustrative boundaries differ from tables using 220 minus age.
 
 Each result exposes a numeric text equivalent to the relative bars. Values do not leave browser memory. Exercise and anthropometric pages link their source material in the generated static HTML.
+
+## Calendar and pregnancy
+
+Seven pages cover gestational age, total gestational weight gain, estimated conception from a due date, due date from last period, ovulation, fertile window and next period. Calendar arithmetic uses civil dates at UTC midnight. Invalid dates fail a round trip. A last period beginning 1 January 2024 yields 4 weeks and 3 days on 1 February and a 40-week estimate on 7 October. Subtracting 266 days from that estimate gives 15 January. These are approximate dates, unsuitable for determining paternity or replacing clinical dating.
+
+For a regular 28-day cycle starting on 1 January, the cycle model uses day 14 (14 January), five preceding days plus that day for the window, and 29 January for the next period. The cycle-day convention and the gestational dating model have different anchors. Neither identifies an observed ovulation. Do not use the estimates for contraception. See the [ASRM committee opinion](https://www.asrm.org/practice-guidance/practice-committee-documents/optimizing-natural-fertility-a-committee-opinion-2021/) and [Wilcox et al.](https://pubmed.ncbi.nlm.nih.gov/7477165/).
+
+Weight gain uses pre-pregnancy measurements and the Brazilian Ministry of Health ranges for adult singleton pregnancies. It presents cumulative bounds, with no weekly interpolation. The exact ministry documents, page anchors and clinical references are kept alongside the localized copy in locales/clinical.js and rendered into HTML.
+
+## Measurements and laboratory values
+
+- The 2021 creatinine CKD-EPI estimate requires an adult with stable kidney function, no pregnancy or dialysis and a confirmed IDMS-traceable assay. Convert serum creatinine from µmol/L by dividing by 88.4. Preserve indexed units. See [NIDDK equations](https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults). No diagnosis or dosing advice is generated.
+- Body proportions report the waist relative to the hip without assigning a somatotype. Body surface area uses the Mosteller square root of height in cm times mass in kg divided by 3600. At 180 cm and 80 kg this gives 2 square meters.
+- Whole-blood ethanol is a concentration conversion. The input must represent hundredths of mg/dL within the supported range. For example, 0.004 g/dL is 4 mg/dL. Do not infer a value from drinks, time or breath measurements. The page makes no driving or clearance prediction.
+
+## Visual and behavioral verification
+
+The directory links to 27 interactive pages. BMI highlights a table category with an ordinal text equivalent. Pace displays elapsed time at four equal distance intervals. Calendar diagrams show sequence without implying a proportional time axis. Mixed units use connected labels, avoiding magnitude comparisons across dimensions. Numeric results remain available as text.
+
+Run npm test for deterministic examples and boundary tests, then npm run review for browser checks at 320, 390, 768 and 1366 CSS pixels. Check unknown assay rejection, measured zero, unit changes and result invalidation after edits. Inspect the rendered Portuguese copy, sources and warnings when changing a method. Keep all personal inputs local. These checks do not replace clinical review or assistive technology testing.

@@ -47,6 +47,22 @@ form.addEventListener("submit", (event) => {
       format(result.ponderal) +
       " kg/m³",
   );
+  const scale = document.createElement("span");
+  scale.className = "category-scale";
+  scale.setAttribute("aria-hidden", "true");
+  categories.forEach((_, index) => {
+    const segment = document.createElement("span");
+    if (index === result.category) segment.className = "current";
+    scale.append(segment);
+  });
+  heading.after(
+    scale,
+    "Faixa " +
+      (result.category + 1) +
+      " de " +
+      categories.length +
+      " na tabela. ",
+  );
   output.scrollIntoView({ block: "nearest" });
 });
 form.querySelector("button").disabled = false;

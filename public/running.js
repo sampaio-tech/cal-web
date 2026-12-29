@@ -37,6 +37,14 @@ form.onsubmit = (event) => {
     const heading = document.createElement("strong");
     heading.textContent = labels[fields.target.value];
     output.replaceChildren(heading, format(result.speed) + " km/h");
+    for (const fraction of [0.25, 0.5, 0.75, 1]) {
+      const point = document.createElement("span");
+      point.className = "comparison milestone";
+      const time = document.createElement("b");
+      time.textContent = clock(result.duration * fraction, true);
+      point.append(format(result.distance * fraction) + " " + unit, time);
+      output.append(point);
+    }
   }
   output.scrollIntoView({ block: "nearest" });
 };

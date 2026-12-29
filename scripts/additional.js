@@ -11,7 +11,40 @@ const sample = {
   met: "4",
   minutes: "30",
 };
+const cycle = {
+  lastPeriod: "2024-01-01",
+  regular: "yes",
+  cycleDays: "28",
+  asOf: "2024-02-01",
+};
 const scenarios = {
+  gestationalAge: [cycle, "4 sem + 3 d"],
+  gestationalWeightGain: [
+    { adult: "yes", singleton: "yes", prePregnancyKg: "60", heightCm: "160" },
+    "12 kg",
+  ],
+  conceptionInPregnancy: [{ dueDate: "2024-10-07" }, "15/01/2024"],
+  dueDate: [cycle, "07/10/2024"],
+  ovulation: [cycle, "14/01/2024"],
+  conceptionWindow: [cycle, "09/01/2024"],
+  menstrualCycle: [cycle, "29/01/2024"],
+  egfr: [
+    {
+      age: "50",
+      sex: "female",
+      population: "stable",
+      assay: "idms",
+      creatinine: "0,7",
+      creatinineUnit: "mgdl",
+    },
+    "105,3",
+  ],
+  bodyType: [{ waist: "80", hip: "100" }, "80 %"],
+  bsa: [{ height: "180", weight: "80" }, "2 m²"],
+  bac: [
+    { sample: "whole", concentration: "0,004", concentrationUnit: "gdl" },
+    "4 mg/dL",
+  ],
   fatPercentage: [sample, "23 %"],
   leanMass: [sample, "77 kg"],
   activity: [sample, "200 kcal"],
@@ -44,6 +77,17 @@ export async function reviewAdditional(page, origin, check) {
     assert.doesNotMatch(output, /undefined|NaN|Infinity/);
     assert.ok((await result.locator(".comparison").count()) >= 2, slug);
     await check(slug);
+    if (id === "bac") {
+      await page.locator("[name=concentration]").fill("0");
+      await page.getByRole("button").press("Enter");
+      assert.equal(await result.locator("strong").innerText(), "0 mg/dL");
+    }
+    if (id === "egfr") {
+      await page.locator("[name=assay]").selectOption("unknown");
+      await page.getByRole("button").press("Enter");
+      assert.match(await result.innerText(), /Confirme com o laboratório/);
+      assert.equal(await result.locator("strong").count(), 0);
+    }
     await page.locator("input").first().fill("");
     assert.equal(await result.innerText(), "");
   }

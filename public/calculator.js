@@ -1,6 +1,10 @@
+import { calculateHealth } from "./health.js";
+import { calculateCalendar } from "./calendar.js";
 import { calculateFitness } from "./fitness.js";
 import { calculateNutrition } from "./nutrition.js";
 const calculators = {
+  calendar: calculateCalendar,
+  health: calculateHealth,
   nutrition: calculateNutrition,
   fitness: calculateFitness,
 };
@@ -18,12 +22,13 @@ const format = (value) =>
 function display(result) {
   output.replaceChildren();
   if (result.error) {
-    output.textContent = errors[result.error] ?? errors.invalid;
+    output.textContent =
+      result.message ?? errors[result.error] ?? errors.invalid;
     return;
   }
   const heading = document.createElement("strong");
   heading.textContent = [format(result.headline), result.unit]
-    .filter(Boolean)
+    .filter((item) => item !== undefined && item !== "")
     .join(" ");
   output.append(heading);
   const rows = result.rows ?? [];
@@ -35,6 +40,8 @@ function display(result) {
   for (const row of rows) {
     const line = document.createElement("span");
     line.className = "comparison";
+    if (result.diagram === "timeline") line.classList.add("milestone");
+    if (["egfr", "bac", "bsa"].includes(id)) line.classList.add("milestone");
     const label = document.createElement("span");
     label.textContent =
       labels[row.key] +
@@ -63,6 +70,15 @@ function display(result) {
 form.addEventListener("input", (event) => {
   output.replaceChildren();
   event.target.setCustomValidity("");
+  const linked = {
+    creatinineUnit: "creatinine",
+    concentrationUnit: "concentration",
+  };
+  if (Object.hasOwn(linked, event.target.name)) {
+    const field = form.elements.namedItem(linked[event.target.name]);
+    field.value = "";
+    field.setCustomValidity("");
+  }
   if (event.target.name !== "units") return;
   for (const label of form.querySelectorAll("[data-imperial]")) {
     label.textContent = label.dataset[event.target.value];
