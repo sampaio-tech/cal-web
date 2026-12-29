@@ -1,6 +1,8 @@
 import { gtin, filterFoods, amount, pageSize } from "./food-model.js";
 import { marketOrder } from "./locale.js";
 
+const root = new URL(".", import.meta.url);
+const sitePath = (path) => new URL(path.slice(1), root).pathname;
 const field = (name) => document.querySelector('[data-food="' + name + '"]');
 const locale = document.documentElement.lang;
 const messages = field("search").dataset;
@@ -32,7 +34,7 @@ function update() {
       description.textContent = food.market + " · " + food.category;
       description.lang = food.locale;
       value.textContent = amount(food.energy, locale, "kcal");
-      link.href = food.path;
+      link.href = sitePath(food.path);
       link.append(title, description, value);
       return link;
     });
@@ -64,7 +66,7 @@ const reset = () => {
 };
 async function load() {
   try {
-    const index = await fetch("/catalog/markets.json");
+    const index = await fetch(sitePath("/catalog/markets.json"));
     if (!index.ok) throw new Error();
     const { schemaVersion, markets } = await index.json();
     if (
@@ -93,7 +95,7 @@ async function load() {
             !/^\/catalog\/objects\/[a-f0-9]{64}\.json$/.test(shard.path)
           )
             throw new Error();
-          const response = await fetch(shard.path);
+          const response = await fetch(sitePath(shard.path));
           if (!response.ok) throw new Error();
           const bytes = await response.arrayBuffer();
           const digest = Array.from(

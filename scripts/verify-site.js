@@ -83,6 +83,11 @@ assert.equal(
 );
 const assets = new Set([
   "style.css",
+  "editorial.css",
+  "mark.svg",
+  "plate.svg",
+  "inter.woff2",
+  "inter-license.txt",
   ...(production
     ? []
     : [

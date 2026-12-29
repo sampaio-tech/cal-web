@@ -1,3 +1,4 @@
+import { home, headingArt } from "./home.js";
 import { renderGuides } from "./guides.js";
 import { webFoods } from "./market-data.js";
 import { generateFoods, marketArtifacts } from "./food-pages.js";
@@ -133,14 +134,30 @@ export function build(
     );
 
     const url = origin + route;
-    const content =
+    let content =
       markup ??
       readFileSync("locales/" + template + ".html", "utf8")
         .replace("{{scale}}", readFileSync("locales/scale.svg", "utf8"))
         .replace("{{groups}}", directory)
         .replace("{{categories}}", rows)
         .replace(/{{(\w+)}}/g, (_, field) => escape(food[field]));
+    const english = locale === "en-US";
+    const mark = '<img src="/mark.svg" width="40" height="40" alt="">';
+    if (previewCatalog && (route === "/" || route === "/en-us/")) {
+      content =
+        home(english) +
+        content
+          .slice(content.indexOf("<section id="))
+          .replace("<section id=", '<section class="directory" id=');
+    }
+    const chapter = headingArt(route);
+    if (chapter) content = content.replace("<h1>", chapter + "<h1>");
     const schema = {
+      publisher: {
+        "@type": "Organization",
+        name: "MacroSecret",
+        logo: origin + "/mark.svg",
+      },
       "@context": "https://schema.org",
       "@type": type,
       name: title,
@@ -163,22 +180,28 @@ export function build(
 ${preview ? '<meta name="robots" content="noindex">' : ""}
 <link rel="canonical" href="${url}">
 ${metadata}
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<meta property="og:image" content="${origin}/mark.svg">
+<meta property="og:title" content="${escape(title)} | MacroSecret">
 <link rel="stylesheet" href="/style.css">
 ${previewCatalog ? '<link rel="stylesheet" href="/foods.css"><link rel="stylesheet" href="/guide.css">' : ""}
+<link rel="stylesheet" href="/editorial.css">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 </head>
-<body>
-<header><a href="${copy.root}">MacroSecret</a><nav>${previewCatalog ? (locale === "pt-BR" ? '<a href="/alimentos/">Alimentos</a><a href="/receitas/">Receitas</a><a href="/exercicios/">Exercícios</a> ' : '<a href="/en-us/foods/">Foods</a><a href="/en-us/recipes/">Recipes</a><a href="/en-us/exercises/">Exercises</a> ') : ""}<a href="${copy.directory}">${copy.tools}</a></nav></header>
-${settings}
+<body class="${previewCatalog && (route === "/" || route === "/en-us/") ? "landing" : ""}">
+<div class="shell"><header><a href="${copy.root}">${mark}MacroSecret</a><nav>${previewCatalog ? (locale === "pt-BR" ? '<a href="/alimentos/">Alimentos</a><a href="/receitas/">Receitas</a><a href="/exercicios/">Exercícios</a> ' : '<a href="/en-us/foods/">Foods</a><a href="/en-us/recipes/">Recipes</a><a href="/en-us/exercises/">Exercises</a> ') : ""}<a href="${copy.directory}">${copy.tools}</a></nav></header>
+${settings}</div>
 <main>${content}</main>
-<footer>MacroSecret <a href="${copy.root}">${copy.home} ↑</a></footer>
+<footer><strong>${mark}MacroSecret</strong> <a href="${copy.root}">${copy.home} ↑</a></footer>
 </body></html>`,
     );
   }
   render(
     routes[0],
     "home",
-    "Calculadoras de saúde e nutrição",
+    previewCatalog
+      ? "Alimentos, receitas e calculadoras de saúde"
+      : "Calculadoras de saúde e nutrição",
     "Calcule o IMC e explore as ferramentas de saúde, alimentação e treino.",
     "CollectionPage",
   );

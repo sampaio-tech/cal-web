@@ -3,8 +3,8 @@
     "id": "home",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "38e09967aee88bfbb645471a5b30823a1b8e2be475441f4f4184b6a71fd6a7a5",
-    "targetDigest": "91c124b80af28e4cdc5c4fa0a2e01f9fccae64f0a4993e4d9c2bbec57a1c1a98",
+    "sourceDigest": "73e02fdcf6a3f73e915a9ac84e52716c9968cd9f5cc94765b4971f8bc38c43bb",
+    "targetDigest": "c929e88d359672fcdc83a46ebcde1fc87fc2124b84ad75066df3bbc21be6ac75",
     "humanReview": "pending"
   },
   {
@@ -12,7 +12,7 @@
     "source": "pt-BR",
     "target": "en-US",
     "sourceDigest": "7b45df5c77ee86a39b9ec7cf6d4297b58d4f20fccf9f0b6251fb1708f68d0f2b",
-    "targetDigest": "1a6619d9d487e10641a6312054af601737774f5339bd6d0bacfdc0b7b0d8c46f",
+    "targetDigest": "0ead77ca2c8ced9ef437a4abf65192cc01ad5db4650445c3440fd252f737c110",
     "humanReview": "pending"
   },
   {
@@ -20,7 +20,7 @@
     "source": "pt-BR",
     "target": "en-US",
     "sourceDigest": "4450c950b95a3ccf5efb04b810b2860cc6d6a445da84cba52156ce55ac7a17d4",
-    "targetDigest": "240e6ce9b447f8eab7b8cc26e8efeef31e137bc8645f259fb97e76d2f6ca3612",
+    "targetDigest": "2cd3fe09a3559c1c51efa95f567c11bed47db59a0172b78f1c20692bedb4fbb0",
     "humanReview": "pending"
   },
   {
@@ -28,7 +28,7 @@
     "source": "pt-BR",
     "target": "en-US",
     "sourceDigest": "b5d711a8aeb788d54edba59d139917bb045cff362412af10df9a762aa3d63f52",
-    "targetDigest": "32b60e9d81e69778e4d5fffc739cf811c625357f99a50ca304257ce87458cd42",
+    "targetDigest": "5e5ba50bbff00999beee7d9881d0e3b8b5549200b5ec15179d35728f87b8de9c",
     "humanReview": "pending"
   },
   {
@@ -36,7 +36,7 @@
     "source": "pt-BR",
     "target": "en-US",
     "sourceDigest": "05b6efc30fd5c805ff588563e2ddf3411b8ef628d3a1220171ef2595f19ac7a1",
-    "targetDigest": "15add4278ba2ea4a82be202c89413e9cea10de2a1e963bda392a4d94960f424d",
+    "targetDigest": "add7a28bbe4d13bde2d4b74a1cbcd0de38ddaedea5c7435e4816dcf2ac90fbdf",
     "humanReview": "pending"
   },
   {
@@ -44,7 +44,7 @@
     "source": "pt-BR",
     "target": "en-US",
     "sourceDigest": "0feb79f8a8ba1f4a744d8e132f15710b7ae88664f0afe8ad4c51a52c11ce3483",
-    "targetDigest": "5a56b2edcda5ce73c5b1d51a4bed63b4b540640081d6eebd66d85c6fcdff9bab",
+    "targetDigest": "bef92290b17d12715d5aa1232b4613818ee616b51159776eab7c0b6bcee44018",
     "humanReview": "pending"
   },
   {
@@ -52,7 +52,7 @@
     "source": "pt-BR",
     "target": "en-US",
     "sourceDigest": "2c95899ea49a1c61e556cf377778f882d590868dfe8d4103c1b664cd68086a91",
-    "targetDigest": "c54f8650dd4ed1c2aa0f73447c657df3cc87c34b394b089e47272d07a3b29dde",
+    "targetDigest": "f7717030bdf1e8c730969591f964c904ac328931d051da7819f1a2eb4c9c3adb",
     "humanReview": "pending"
   }
 ]

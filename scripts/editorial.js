@@ -32,8 +32,16 @@ const snapshot = translations.map((item) => {
     id: item.id,
     source: "pt-BR",
     target: "en-US",
-    sourceDigest: hash([original, home ? groups : categories]),
-    targetDigest: hash([item, translated, common]),
+    sourceDigest: hash([
+      original,
+      home ? [groups, readFileSync("home.js", "utf8")] : categories,
+    ]),
+    targetDigest: hash([
+      item,
+      translated,
+      common,
+      home ? readFileSync("home.js", "utf8") : null,
+    ]),
     humanReview: "pending",
   };
 });

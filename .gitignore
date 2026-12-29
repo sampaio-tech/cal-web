@@ -4,3 +4,6 @@ node_modules/
 
 .wrangler/
 SHA256SUMS
+
+pages/
+pages-stage/

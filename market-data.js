@@ -170,6 +170,32 @@ export function loadSnapshot(bytes) {
   assert.equal(foods.length, 603);
   return foods;
 }
-export const webFoods = loadSnapshot(
+const fullSnapshot = loadSnapshot(
   readFileSync(new URL("./data/food-candidates.json", import.meta.url)),
 );
+
+const previewIds = new Set([
+  "taco-3",
+  "taco-561",
+  "taco-157",
+  "taco-107",
+  "taco-153",
+  "taco-226",
+  "taco-179",
+  "taco-7",
+  "taco-163",
+  "fdc-1879205",
+]);
+export const webFoods =
+  process.env.CAL_WEB_PAGES === "1"
+    ? fullSnapshot.filter(
+        (food) =>
+          previewIds.has(food.id) &&
+          ["TACO-4-attribution", "CC0-1.0"].includes(food.license) &&
+          food.measurementBasis === "100 g" &&
+          food.attribution &&
+          [food.energy, food.protein, food.fat, food.carbohydrate].every(
+            Number.isFinite,
+          ),
+      )
+    : fullSnapshot;

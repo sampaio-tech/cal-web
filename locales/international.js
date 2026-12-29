@@ -97,7 +97,7 @@ export function navigation(route, locale, origin, previewCatalog = false) {
     )
     .join("");
   const settings = `<details class="preferences">
- <summary>${copy.title}</summary>
+ <summary aria-label="${copy.title}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20"/></svg><span>${copy.title}</span></summary>
  <nav aria-label="${copy.language}"><a lang="pt-BR" href="${pair?.source ?? "/"}">Português${!pair && locale === "en-US" ? " (início)" : ""}</a> · <a lang="en-US" href="${pair?.path ?? "/en-us/"}">English${pair || locale === "en-US" ? "" : " (home)"}</a></nav>
  ${pair ? "" : "<p>" + copy.unavailable + "</p>"}
  <section hidden id="markets" data-order="${copy.order}" data-empty="${copy.empty}" data-temporary="${copy.temporary}">
