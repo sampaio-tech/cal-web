@@ -7,6 +7,8 @@ const sample = { age: 20, weight: 80, height: 200, units: "metric" };
 test("adult reference interval excludes its upper bound", () => {
   assert.deepEqual(calculate(sample), {
     index: 20,
+    prime: 0.8,
+    ponderal: 10,
     category: 1,
     lower: 74,
     upper: 100,

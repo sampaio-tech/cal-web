@@ -1,6 +1,6 @@
 # MacroSecret web
 
-Static Brazilian Portuguese health tools. The home page lists 27 topics across three groups, matching the [reference directory](https://www.calculator.net/fitness-and-health-calculator.html). Only the adult body mass index tool is live in this build. Planned tools have no links, fabricated results or sitemap entries.
+Static Brazilian Portuguese health tools. The home page lists 27 topics across three groups, matching the [reference directory](https://www.calculator.net/fitness-and-health-calculator.html). Adult body mass index and running pace are available. Planned tools have no links, fabricated results or sitemap entries.
 
 ## Run and review
 
@@ -21,7 +21,9 @@ For a release, set SITE_ORIGIN to the verified HTTPS origin without a trailing s
 
 [CDC adult categories](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html) apply from age 20. Weight in kilograms divided by squared height in meters determines the unrounded category. The displayed weight interval multiplies squared height by 18.5 inclusive and 25 exclusive. Values are rounded for display. [NIST conversion factors](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors) give 0.45359237 kg per pound and 0.0254 m per inch. Screening cannot distinguish body composition or guide pregnancy weight gain. No diagnosis or personal target is inferred.
 
-The adult tool suppresses results below 20 and refers ages 2–19 to the [CDC percentile calculator](https://www.cdc.gov/bmi/child-teen-calculator/index.html). In-site pediatric curves, BMI Prime and ponderal index remain pending evidence and dedicated tests. Calculations require JavaScript. The formula, table, limitations, references and navigation remain available without it. Inputs stay in memory. Form submission is blocked by content security policy.
+The adult tool suppresses results below 20 and refers ages 2–19 to the [CDC percentile calculator](https://www.cdc.gov/bmi/child-teen-calculator/index.html). In-site pediatric curves remain pending evidence and dedicated tests. [BMI Prime](https://pubmed.ncbi.nlm.nih.gov/16768059/) is BMI divided by the reference limit of 25. [Ponderal index](https://pubmed.ncbi.nlm.nih.gov/8856393/) uses kg/m³. We cite this study for the formula only and make no clinical inference from it.
+
+The running tool solves for mean pace, elapsed time or distance assuming constant speed. Use hours:minutes:seconds for elapsed time and minutes:seconds for pace. One international mile equals 1.609344 km. Times round to seconds. Distances support meters, kilometers and miles. Durations and pace below half a second are unsupported. There is no training prescription. Calculations require JavaScript. The formula, table, limitations, references and navigation remain available without it. Inputs stay in memory. Form submission is blocked by content security policy.
 
 ## Design and change control
 

@@ -10,7 +10,7 @@ if (
   throw new Error("Provide an HTTPS origin without a trailing slash");
 }
 const preview = address.hostname === "localhost";
-const routes = ["/", "/calculadoras/imc/"];
+const routes = ["/", "/calculadoras/imc/", "/calculadoras/ritmo/"];
 const write = (file, content) => writeFileSync("dist/" + file, content);
 cpSync("public", "dist", { recursive: true });
 const directory = groups
@@ -20,9 +20,11 @@ const directory = groups
         .map(
           (name, index) =>
             "<li>" +
-            (group || index
+            (group || ![0, 5].includes(index)
               ? name
-              : '<a href="/calculadoras/imc/">' +
+              : '<a href="' +
+                routes[index === 0 ? 1 : 2] +
+                '">' +
                 name +
                 "<span>↗</span></a>") +
             "</li>",
@@ -86,6 +88,13 @@ render(
   "Calcule seu índice de massa corporal e entenda as faixas do CDC a partir de 20 anos.",
   "WebPage",
 );
+render(
+  routes[2],
+  "pace",
+  "Calculadora de ritmo de corrida",
+  "Calcule ritmo, distância, tempo e velocidade média em quilômetros ou milhas.",
+  "WebPage",
+);
 write(
   "robots.txt",
   "User-agent: *\n" +
@@ -105,6 +114,12 @@ write(
 const catalog = JSON.stringify({
   schemaVersion: 1,
   tools: [
+    {
+      id: "running-pace",
+      locale: "pt-BR",
+      path: routes[2],
+      name: groups[0][1][5],
+    },
     {
       id: "adult-bmi",
       locale: "pt-BR",

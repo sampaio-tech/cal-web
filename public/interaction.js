@@ -40,7 +40,12 @@ form.addEventListener("submit", (event) => {
     heading,
     messages.range
       .replace("{lower}", format(result.lower))
-      .replace("{upper}", format(result.upper)),
+      .replace("{upper}", format(result.upper)) +
+      " IMC Prime " +
+      format(result.prime) +
+      " · Índice ponderal " +
+      format(result.ponderal) +
+      " kg/m³",
   );
   output.scrollIntoView({ block: "nearest" });
 });

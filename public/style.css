@@ -242,3 +242,7 @@ footer a {
   align-items: center;
   min-height: 48px;
 }
+
+label[hidden] {
+  display: none;
+}

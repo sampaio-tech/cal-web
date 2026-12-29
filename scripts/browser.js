@@ -47,6 +47,7 @@ try {
       await page.getByRole("button").click();
       const result = page.locator("output");
       assert.match(await result.innerText(), /23,02.*Peso saudável/);
+      assert.match(await result.innerText(), /IMC Prime 0,92.*ponderal 13,15/);
       await check("result");
       await page.getByLabel("Idade em anos completos").fill("19");
       assert.equal(await result.innerText(), "");
@@ -59,6 +60,21 @@ try {
       await page.getByLabel("Altura").fill("70");
       await page.getByLabel("Altura").press("Enter");
       assert.match(await result.innerText(), /21,52/);
+      await page.goto(origin);
+      await page.getByRole("link", { name: /Ritmo de corrida/ }).click();
+      await page.locator('[name="distance"]').fill("5");
+      await page.locator('[name="duration"]').fill("00:25:00");
+      await page.getByRole("button").click();
+      assert.match(await result.innerText(), /05:00 min\/km/);
+      assert.ok(await page.locator("[name=pace]").isHidden());
+      await check("pace");
+      await page.getByLabel("Quero calcular").selectOption("distance");
+      await page.locator('[name="pace"]').fill("05:00");
+      await page.getByRole("button").click();
+      assert.match(await result.innerText(), /5 km/);
+      await page.getByLabel("Quero calcular").selectOption("duration");
+      await page.getByRole("button").click();
+      assert.match(await result.innerText(), /00:25:00/);
       await page.close();
       console.log("Passed", width);
     }

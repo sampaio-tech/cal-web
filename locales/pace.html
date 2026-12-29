@@ -1,0 +1,84 @@
+<a href="/#ferramentas">← Todas as ferramentas</a>
+<h1>Ritmo de corrida</h1>
+<p>
+  Calcule o ritmo médio, estime a duração de uma prova ou descubra a distância
+  percorrida.
+</p>
+<div class="columns">
+  <section class="panel">
+    <h2>Seu percurso</h2>
+    <noscript
+      >Ative o JavaScript para calcular ou consulte as fórmulas.</noscript
+    >
+    <form autocomplete="off" method="post">
+      <label
+        >Quero calcular<select name="target">
+          <option value="pace">Ritmo médio</option>
+          <option value="duration">Tempo total</option>
+          <option value="distance">Distância</option>
+        </select></label
+      >
+      <label
+        >Unidade de distância<select name="unit">
+          <option value="km">Quilômetros</option>
+          <option value="mi">Milhas</option>
+          <option value="m">Metros</option>
+        </select></label
+      >
+      <label
+        >Distância<input
+          name="distance"
+          inputmode="decimal"
+          pattern="[0-9]+([.,][0-9]+)?"
+          required
+      /></label>
+      <label
+        >Tempo total (hh:mm:ss)<input
+          name="duration"
+          placeholder="00:25:00"
+          required
+      /></label>
+      <label
+        >Unidade de ritmo<select name="basis">
+          <option value="km">Minutos por km</option>
+          <option value="mi">Minutos por milha</option>
+        </select></label
+      >
+      <label hidden
+        >Ritmo (mm:ss)<input name="pace" placeholder="05:00" disabled required
+      /></label>
+      <button disabled>Calcular <span>→</span></button>
+      <output
+        aria-live="polite"
+        aria-atomic="true"
+        data-error="Informe valores positivos. Use hh:mm:ss para o tempo e mm:ss para o ritmo. Os segundos vão de 00 a 59."
+      ></output>
+    </form>
+  </section>
+  <section>
+    <h2>Como calcular</h2>
+    <p>
+      Divida o tempo pela distância na unidade escolhida. Por exemplo, 25
+      minutos em 5 km equivalem a 5 minutos por quilômetro, ou 12 km/h.
+    </p>
+    <p>
+      Para obter o tempo, multiplique a distância pelo ritmo. Para obter a
+      distância, divida o tempo pelo ritmo. A velocidade média é a distância
+      dividida pelas horas decorridas.
+    </p>
+    <p>
+      As projeções pressupõem ritmo constante. Inclua pausas no tempo se quiser
+      a média do percurso completo. O resultado não indica uma intensidade de
+      treino recomendada.
+    </p>
+    <p>
+      Uma milha internacional equivale a 1.609,344 metros. Tempos são
+      arredondados ao segundo mais próximo.
+    </p>
+    <a
+      href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors"
+      >Conversões do NIST (em inglês)</a
+    >
+  </section>
+</div>
+<script type="module" src="/running.js"></script>
