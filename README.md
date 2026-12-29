@@ -1,6 +1,6 @@
 # MacroSecret web
 
-Static Brazilian Portuguese health tools. The home page lists 27 topics across three groups, matching the [reference directory](https://www.calculator.net/fitness-and-health-calculator.html). Adult body mass index and running pace are available. Planned tools have no links, fabricated results or sitemap entries.
+Static Brazilian Portuguese health tools. The home page lists 27 topics across three groups, matching the [reference directory](https://www.calculator.net/fitness-and-health-calculator.html). Adult body mass index, running pace and [seven nutrition and energy tools](docs/calculators.md) are available. Planned tools have no links, fabricated results or sitemap entries.
 
 ## Run and review
 

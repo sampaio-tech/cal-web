@@ -75,6 +75,52 @@ try {
       await page.getByLabel("Quero calcular").selectOption("duration");
       await page.getByRole("button").click();
       assert.match(await result.innerText(), /00:25:00/);
+      const values = {
+        population: "adult",
+        age: "30",
+        sex: "female",
+        weight: "60",
+        height: "160",
+        activity: "active",
+        level: "1,85",
+        energy: "1800",
+        protein: "20",
+        carbohydrate: "50",
+        fat: "30",
+      };
+      for (const [title, slug, expected] of [
+        ["Metabolismo basal", "basal", "1.333,16"],
+        ["Gasto energético diário total", "total", "2.466,35"],
+        ["Calorias diárias", "energy", "2.286,75"],
+        ["Macronutrientes", "macro", "1.800"],
+        ["Gorduras", "fat", "60 g"],
+        ["Proteínas", "protein", "90 g"],
+        ["Carboidratos", "carbohydrate", "225 g"],
+      ]) {
+        await page.goto(origin);
+        await page.getByRole("link", { name: title, exact: true }).click();
+        for (const input of await page.locator("input,select").all()) {
+          const name = await input.getAttribute("name");
+          if (name === "units") continue;
+          if (await input.evaluate((element) => element.tagName === "SELECT"))
+            await input.selectOption(values[name]);
+          else await input.fill(values[name]);
+        }
+        await page.getByRole("button").press("Enter");
+        assert.ok(
+          (await result.innerText()).includes(expected),
+          await result.innerText(),
+        );
+        await check(slug);
+        if (slug === "macro") {
+          await page.locator("[name=protein]").fill("19");
+          await page.getByRole("button").click();
+          assert.match(await result.innerText(), /100%/);
+        }
+        await page.locator("[name=population]").selectOption("other");
+        await page.getByRole("button").click();
+        assert.match(await result.innerText(), /gestação/);
+      }
       await page.close();
       console.log("Passed", width);
     }

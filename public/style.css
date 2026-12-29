@@ -246,3 +246,38 @@ footer a {
 label[hidden] {
   display: none;
 }
+.columns > section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.method a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+.scope {
+  background: var(--wash);
+  padding: 18px;
+  border-radius: 16px;
+  color: var(--ink);
+  margin: 24px 0;
+}
+.comparison {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 16px;
+}
+.track {
+  flex-basis: 100%;
+  background: #0002;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.track span {
+  display: block;
+  height: 9px;
+  background: var(--ink);
+  border-radius: 8px;
+}

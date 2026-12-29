@@ -1,3 +1,4 @@
+import { calculatorPages, calculatorContent } from "./calculator-pages.js";
 import {
   existsSync,
   readdirSync,
@@ -42,23 +43,39 @@ export function build(destination, records = [], reviews = []) {
   const write = (file, content) =>
     writeFileSync(destination + "/" + file, content);
   cpSync("public", destination, { recursive: true });
+  const entries = [
+    { id: "adult-bmi", group: 0, index: 0, path: routes[1] },
+    { id: "running-pace", group: 0, index: 5, path: routes[2] },
+    ...calculatorPages,
+  ];
+  const tools = entries.map(({ id, group, index, path }) => ({
+    id,
+    locale: "pt-BR",
+    path,
+    name: groups[group][1][index],
+  }));
+  const links = new Map(tools.map((tool) => [tool.name, tool.path]));
   const directory = groups
     .map(
-      ([title, items], group) =>
-        `<section><h3>${title}</h3><ul>${items
+      ([title, items]) =>
+        "<section><h3>" +
+        title +
+        "</h3><ul>" +
+        items
           .map(
-            (name, index) =>
+            (name) =>
               "<li>" +
-              (group || ![0, 5].includes(index)
-                ? name
-                : '<a href="' +
-                  routes[index === 0 ? 1 : 2] +
+              (links.has(name)
+                ? '<a href="' +
+                  links.get(name) +
                   '">' +
                   name +
-                  "<span>↗</span></a>") +
+                  '<span aria-hidden="true">↗</span></a>'
+                : name) +
               "</li>",
           )
-          .join("")}</ul></section>`,
+          .join("") +
+        "</ul></section>",
     )
     .join("");
   const rows = categories
@@ -67,12 +84,14 @@ export function build(destination, records = [], reviews = []) {
         `<tr><th scope="row">${label}</th><td>${range}</td></tr>`,
     )
     .join("");
-  function render(route, template, title, description, type, food) {
+  function render(route, template, title, description, type, food, markup) {
     const url = origin + route;
-    const content = readFileSync("locales/" + template + ".html", "utf8")
-      .replace("{{groups}}", directory)
-      .replace("{{categories}}", rows)
-      .replace(/{{(\w+)}}/g, (_, field) => escape(food[field]));
+    const content =
+      markup ??
+      readFileSync("locales/" + template + ".html", "utf8")
+        .replace("{{groups}}", directory)
+        .replace("{{categories}}", rows)
+        .replace(/{{(\w+)}}/g, (_, field) => escape(food[field]));
     const schema = {
       "@context": "https://schema.org",
       "@type": type,
@@ -125,6 +144,18 @@ ${preview ? '<meta name="robots" content="noindex">' : ""}
     "Calcule ritmo, distância, tempo e velocidade média em quilômetros ou milhas.",
     "WebPage",
   );
+  for (const page of calculatorPages) {
+    routes.push(page.path);
+    render(
+      page.path,
+      null,
+      page.title,
+      page.description,
+      "WebPage",
+      null,
+      calculatorContent(page),
+    );
+  }
   for (const food of foods) {
     routes.push(food.path);
     render(food.path, "food", food.name, food.attribution, "WebPage", food);
@@ -159,20 +190,7 @@ ${preview ? '<meta name="robots" content="noindex">' : ""}
   const catalog = JSON.stringify({
     schemaVersion: 1,
     foods,
-    tools: [
-      {
-        id: "running-pace",
-        locale: "pt-BR",
-        path: routes[2],
-        name: groups[0][1][5],
-      },
-      {
-        id: "adult-bmi",
-        locale: "pt-BR",
-        path: routes[1],
-        name: groups[0][1][0],
-      },
-    ],
+    tools,
   });
   const version = createHash("sha256").update(catalog).digest("hex");
   mkdirSync(destination + "/catalog/objects", { recursive: true });
