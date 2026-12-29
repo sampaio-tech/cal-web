@@ -1,9 +1,8 @@
 const shapes = {
-  shoe: '<path fill="#ef542c" d="M3 14 11 6l8 9 16 7q4 2 3 9H3z"/><path fill="#9e2d1c" d="M3 28h35v5H3z"/><path fill="#ffcb53" d="m12 25 10-9 5 2-8 7z"/>',
+  shoe: '<g transform="scale(1.111111111)"><path fill="#d64019" d="M3 9H11L17 16 24 11 30 21Q35 21 35 27H2Z"/><rect x="2" y="27" width="33" height="3" rx="1.5" fill="#ffac3d"/><path d="M18 16 15 21M23 18 20 23" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>',
   timer:
     '<path fill="#292622" d="M15 1h10v4H15zm12 10 5-6 4 4-6 5z"/><circle cx="20" cy="23" r="15" fill="#ffb930"/><path fill="#e75d23" d="M20 23V8A15 15 0 0 1 35 23z"/><path d="m18 22 11-9-8 12z" fill="#292622"/>',
-  heart:
-    '<path fill="#f54a40" d="M20 36 5 21C-6 8 11-3 20 10 29-3 46 8 35 21Z"/><path fill="#b82921" d="M20 36V10C29-3 46 8 35 21Z"/>',
+  heart: '<g transform="scale(1.111111111)"><path fill="#ed3745" d="M18 32 5 19C-5 7 10-1 18 9C26-1 41 7 31 19Z"/><path d="M3 17H10L13 12 17 22 20 17H33" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></g>',
   scale:
     '<rect x="3" y="4" width="34" height="32" rx="8" fill="#188456"/><path fill="#095437" d="M3 23q17 7 34 0v5a8 8 0 0 1-8 8H11a8 8 0 0 1-8-8Z"/><path d="M9 11q11-6 22 0l-4 9H13z" fill="#fff2ce"/><path d="m18 20 7-9-3 9" fill="#262322"/>',
   tape: '<path fill="#dc6a21" d="M3 14h27v12a13.5 7 0 0 1-27 0Z"/><ellipse fill="#ffbe39" cx="16.5" cy="14" rx="13.5" ry="8"/><ellipse fill="#9e491e" cx="16.5" cy="14" rx="6" ry="3"/><path fill="#ffbe39" d="M16 22h22v12H16z"/><path fill="#532914" d="M21 22h2v6h-2zm6 0h2v4h-2zm6 0h2v6h-2z"/>',
@@ -11,9 +10,9 @@ const shapes = {
   calendar:
     '<rect x="4" y="7" width="32" height="29" rx="5" fill="#ffdb92"/><path fill="#e75429" d="M4 12q0-5 5-5h22q5 0 5 5v4H4z"/><path d="M11 3h4v8h-4zm14 0h4v8h-4z" fill="#292621"/><circle cx="22" cy="26" r="5" fill="#e75429"/>',
   drop: '<path d="M20 2Q6 19 6 25a14 13 0 0 0 28 0Q34 19 20 2" fill="#f84d42"/><path d="M20 2v36a14 13 0 0 0 14-13Q34 19 20 2" fill="#ae2a24"/>',
-  fire: '<path fill="#f05422" d="M18 2q13 6 12 18l4-5C45 43 0 47 5 20q1-5 7-11 0 8 4 9 6-6 2-16"/><path fill="#ffca3b" d="M19 19c10 8 11 18 1 18-9 0-10-7-1-18"/>',
+  fire: '<g transform="scale(1.111111111)"><path fill="#ed3745" d="M16 2C14 12 23 13 12 19Q9 16 11 11C-1 21 8 34 18 34C29 34 41 18 16 2"/><path fill="#ffc640" d="M19 16C8 27 13 33 18 33C27 33 25 22 19 16"/></g>',
   pie: '<path fill="#238153" d="M18 4a17 17 0 1 0 17 18H18Z"/><path fill="#ffb633" d="M21 2v17h17A17 17 0 0 0 21 2"/><path fill="#f05b32" d="M18 22v16a17 17 0 0 0 17-16z"/>',
-  egg: '<path fill="#f1dbaf" d="M20 2C6 2-5 38 20 38S34 2 20 2"/><circle fill="#ff9f19" cx="20" cy="23" r="9"/><path fill="#ffcb45" d="M11 23a9 9 0 0 1 18 0Z"/>',
+  egg: '<g transform="scale(1.111111111)"><path transform="translate(0 2)" fill="#c88b49" d="M3 17C5-3 21 4 29 10C37 14 33 32 25 30C16 27 13 34 6 28Q2 25 3 17"/><path transform="translate(0 0)" fill="#fff0bf" d="M3 17C5-3 21 4 29 10C37 14 33 32 25 30C16 27 13 34 6 28Q2 25 3 17"/><circle cx="17" cy="17" r="8.5" fill="#ffc640"/><ellipse cx="14" cy="15" rx="2.5" ry="1.5" fill="#fff"/></g>',
   bread:
     '<path fill="#ba5821" d="M7 34V20C-9 4 48-4 34 20v14Z"/><path fill="#ffce78" d="M10 31V18C-2 6 41 2 30 18v13Z"/>',
   avocado:
