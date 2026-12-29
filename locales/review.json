@@ -3,8 +3,8 @@
     "id": "home",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "73e02fdcf6a3f73e915a9ac84e52716c9968cd9f5cc94765b4971f8bc38c43bb",
-    "targetDigest": "c929e88d359672fcdc83a46ebcde1fc87fc2124b84ad75066df3bbc21be6ac75",
+    "sourceDigest": "1eba3a1d7061cf7c77a4ebe282497d8602800c1b4d78bb626f6488ae498da319",
+    "targetDigest": "436db2ba23f01c8a005ddf3fa71f334da85dc2495b43467fc3f5e0574a4fc11d",
     "humanReview": "pending"
   },
   {
@@ -12,47 +12,47 @@
     "source": "pt-BR",
     "target": "en-US",
     "sourceDigest": "7b45df5c77ee86a39b9ec7cf6d4297b58d4f20fccf9f0b6251fb1708f68d0f2b",
-    "targetDigest": "0ead77ca2c8ced9ef437a4abf65192cc01ad5db4650445c3440fd252f737c110",
+    "targetDigest": "1252dfb2d362b21c1e68de042caacd34f9439d3a1329fcc22324a04132e553c5",
     "humanReview": "pending"
   },
   {
     "id": "guide-recipes",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "5a53db98b3db6dc91e1250d97fdcdb463a1a282013b2c13028b5c706ec1fb0c0",
-    "targetDigest": "94254fddb6099017468897c0d437784f0261aa6944f707f6900cc254995194cb",
+    "sourceDigest": "758cc69b7e1419452817dfa15b902a9f6fdb3cd4c54c2828bd9e16fa0af87819",
+    "targetDigest": "0f0390be033318f8b56ddd43a2ba21d340dd4d54f715b2d8a63198b3c515646a",
     "humanReview": "pending"
   },
   {
     "id": "guide-exercises",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "d6920e1cf16f3e0e3d55cac381a472d26651f2068504bcbe646a230ba55bd0bd",
-    "targetDigest": "c530d9664b1fc59dfb70dc37c64355d70e239414c8f5e5b9c7e092b94696e54b",
+    "sourceDigest": "448480c3f1a376fe15abe064ba96b8e6a98771f890750fa23fefcd81eefcd54c",
+    "targetDigest": "d445ebb151932e97b66610f4687a50946cc1080d51b2680280d8d45c96b20208",
     "humanReview": "pending"
   },
   {
     "id": "guide-rice",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "9d9e63d1fdf7b38275aed2982ac07a5a5f159dac03cf1de5af2d447c9c1a603f",
-    "targetDigest": "451371c893f0f5bc066d790923da695e4dfdefba73450fa987bfb8f6df9dce94",
+    "sourceDigest": "34b0f87a55e0fe54ef3623d755524d2869af7f69c3a5c79560b268e1db73a2c4",
+    "targetDigest": "43d093f983f80b2a886fb7f0870920e62d89d9f4d202671d3accb16a59adbb11",
     "humanReview": "pending"
   },
   {
     "id": "guide-papaya",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "e23cbcc21d9564147dd3a97261e2e1e58d220f22254d49d77ae346c3de976887",
-    "targetDigest": "42cd74a16a37d5f934703b9ab663d82e8660dde6d4a5b71ac9e3784b404749c1",
+    "sourceDigest": "1736d421e4a51890b6f2e45f0c93880d74a7a2c5a9dfa395b739f91504ba5db1",
+    "targetDigest": "1247a97fce6b366bdfe3354f68aed87f6e48703096c6032bb9de84724152c905",
     "humanReview": "pending"
   },
   {
     "id": "guide-avocado",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "86d408b48287175b3ef8eddbe8454e993ac76c735f156eebd1962478558253d3",
-    "targetDigest": "ea1027c5254a7d52081a6adbe0ed554cd09fcaf591d5ffc59afa5ace4713003a",
+    "sourceDigest": "d71f0cdfbeba919ee0597ad68db7be06587b4172d5ef21ca19798605c413d84c",
+    "targetDigest": "a9d901a5d439bcd028018981e0e774875e83ea5846cefa500591e21adea94784",
     "humanReview": "pending"
   }
 ]

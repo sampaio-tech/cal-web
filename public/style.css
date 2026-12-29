@@ -1,9 +1,9 @@
 :root {
-  --ink: #161812;
-  --muted: #53564c;
-  --wash: #f3f4ee;
-  --accent: #d7fb68;
-  --line: #e2e4da;
+  --ink: #000;
+  --muted: #545454;
+  --wash: #f0f0f0;
+  --accent: #e2e2e2;
+  --line: #dadada;
   --radius: 28px;
   --gap: clamp(20px, 4vw, 56px);
   font:
@@ -128,10 +128,10 @@ button {
 }
 .action:hover,
 button:hover {
-  background: #373c30;
+  background: #333;
 }
 :focus-visible {
-  outline: 3px solid #2756d3;
+  outline: 3px solid #000;
   outline-offset: 4px;
 }
 .groups,
@@ -183,7 +183,7 @@ select {
   font: inherit;
   font-weight: 400;
   padding: 14px;
-  border: 1px solid #85897c;
+  border: 1px solid #757575;
   border-radius: 12px;
   background: white;
   color: inherit;

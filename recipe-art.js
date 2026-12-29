@@ -1,5 +1,5 @@
 const illustrations = {
-  rice: `<circle cx="110" cy="100" r="91" fill="#174099"/><circle cx="110" cy="95" r="90" fill="#fff"/><circle cx="110" cy="95" r="76" fill="#f2ebd6"/><path d="M40 70Q105 45 123 110L161 150A76 76 0 0 1 40 70" fill="#823321"/>
+  rice: `<circle cx="110" cy="100" r="91" fill="#bcbcbc"/><circle cx="110" cy="95" r="90" fill="#fff"/><circle cx="110" cy="95" r="76" fill="#f2ebd6"/><path d="M40 70Q105 45 123 110L161 150A76 76 0 0 1 40 70" fill="#823321"/>
  ${[
    [62, 83],
    [92, 89],
@@ -22,5 +22,5 @@ const illustrations = {
   avocado: `<g transform="rotate(28 110 98)"><path d="M46 118Q70-2 110 5Q157 3 176 118C190 214 25 211 46 118" fill="#074735"/><path d="M54 110Q77 12 110 13Q148 10 167 110C182 198 35 196 54 110" fill="#9ddd4b"/><ellipse cx="110" cy="113" rx="46" ry="55" fill="#e7f8a3"/><circle cx="110" cy="119" r="37" fill="#73321d"/><circle cx="106" cy="112" r="31" fill="#a5481e"/><path d="M86 106q4-13 17-14" stroke="#f89543" stroke-width="8" fill="none" stroke-linecap="round"/></g><circle cx="175" cy="143" r="32" fill="#e63222"/><path d="M168 121l-13-13 19 6 15-10-5 14 14 13-20-3-11 9Z" fill="#086034"/>`,
 };
 export function recipeArt(id) {
-  return `<svg class="dish-art ${id}" viewBox="0 0 220 200" aria-hidden="true">${illustrations[id]}</svg>`;
+  return `<svg preserveAspectRatio="xMidYMid meet" class="dish-art ${id}" viewBox="0 0 220 200" aria-hidden="true">${illustrations[id]}</svg>`;
 }

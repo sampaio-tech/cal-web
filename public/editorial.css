@@ -5,11 +5,11 @@
   font-display: swap;
 }
 :root {
-  --ink: #080808;
-  --muted: #494949;
-  --line: #dedede;
-  --wash: #f3f3f3;
-  --accent: #d6e7ff;
+  --ink: #000;
+  --muted: #545454;
+  --line: #dadada;
+  --wash: #f0f0f0;
+  --accent: #e2e2e2;
   --radius: 10px;
   --gap: clamp(20px, 5vw, 72px);
   font-family: Inter, Arial, sans-serif;
@@ -19,9 +19,9 @@ body {
   max-width: 1320px;
 }
 header {
-  background: #090909;
+  background: #000;
   color: white;
-  box-shadow: 0 0 0 100vmax #090909;
+  box-shadow: 0 0 0 100vmax #000;
   clip-path: inset(0 -100vmax);
   padding-block: 10px;
   gap: 28px;
@@ -49,7 +49,7 @@ header a:hover {
 }
 header :focus-visible,
 .preferences summary:focus-visible {
-  outline-color: #8ebdff;
+  outline-color: #fff;
 }
 .preferences {
   border: 0;
@@ -71,24 +71,6 @@ header :focus-visible,
 }
 .preferences summary::-webkit-details-marker {
   display: none;
-}
-.preferences summary:after {
-  content: "";
-  display: block;
-  width: 6px;
-  height: 6px;
-  border-right: 2px solid;
-  border-bottom: 2px solid;
-  transform: rotate(45deg);
-  margin: -4px 4px 0 2px;
-}
-.preferences[open] summary:after {
-  transform: rotate(225deg);
-  margin-top: 5px;
-}
-.preferences[open] {
-  padding-block: 20px;
-  border-bottom: 1px solid var(--line);
 }
 .preferences nav a {
   margin-inline-end: 8px;
@@ -158,7 +140,7 @@ main > a:first-child,
 .guide > a:first-child {
   font-size: 14px;
   font-weight: 550;
-  color: #494949;
+  color: #545454;
 }
 .action,
 button,
@@ -229,7 +211,7 @@ button:active {
   font-weight: 670;
   letter-spacing: -0.03em;
 }
-.shortcuts svg {
+.shortcuts .shortcut-art {
   width: 68px;
   height: 68px;
 }
@@ -239,7 +221,7 @@ button:active {
 .shortcuts a:hover,
 .groups a:hover,
 .guide .recipe-list a:hover {
-  color: #134faa;
+  color: #545454;
 }
 .directory {
   padding-top: 52px;
@@ -271,7 +253,7 @@ button:active {
 .panel,
 .guide .effort:not([hidden]),
 .food .search-panel {
-  background: #f3f3f3;
+  background: #f0f0f0;
   padding: clamp(18px, 3vw, 36px);
   border-radius: 10px;
 }
@@ -288,7 +270,7 @@ select:focus {
   border-color: black;
 }
 :focus-visible {
-  outline: 3px solid #1259c5;
+  outline: 3px solid #000;
   outline-offset: 3px;
 }
 small,
@@ -323,7 +305,7 @@ small,
   margin: 0 auto;
 }
 .guide .portion {
-  background: #d9eaff;
+  background: #f0f0f0;
   border-radius: 8px;
 }
 .guide .portion h2 {
@@ -331,15 +313,13 @@ small,
 }
 .guide .recipe-list a span:first-child {
   background: none;
-  color: #1854ac;
+  color: #000;
   border-radius: 0;
 }
 .guide .recipe-list a {
   gap: 18px;
 }
-.guide .recipe-list p {
-  margin-inline-start: 58px;
-}
+
 .guide .ingredient-list li a {
   min-height: 48px;
   align-items: center;
@@ -354,9 +334,9 @@ small,
 }
 footer {
   margin-top: 80px;
-  background: #090909;
+  background: #000;
   color: white;
-  box-shadow: 0 0 0 100vmax #090909;
+  box-shadow: 0 0 0 100vmax #000;
   clip-path: inset(0 -100vmax);
   border: 0;
   padding-block: 34px;
@@ -386,7 +366,7 @@ footer strong {
     grid-template-columns: 50px 1fr auto;
     gap: 10px;
   }
-  .shortcuts svg {
+  .shortcuts .shortcut-art {
     width: 50px;
     height: 50px;
   }
@@ -408,7 +388,7 @@ footer strong {
   .intro img {
     max-height: 420px;
     object-fit: contain;
-    background: #92bcff;
+    background: transparent;
   }
   .shortcuts {
     display: block;
@@ -507,9 +487,9 @@ footer strong {
   grid-template-columns: 1fr 1fr;
   margin: 0;
   padding: clamp(40px, 5vw, 84px) 0 clamp(66px, 7vw, 100px);
-  background: #1547bc;
+  background: #161616;
   color: white;
-  box-shadow: 0 0 0 100vmax #1547bc;
+  box-shadow: 0 0 0 100vmax #161616;
   clip-path: inset(0 -100vmax);
 }
 .landing .intro:after {
@@ -530,7 +510,7 @@ footer strong {
 }
 .intro h1 em {
   font-style: normal;
-  color: #ffe477;
+  color: #fff;
   white-space: nowrap;
 }
 .intro p {
@@ -542,7 +522,7 @@ footer strong {
   color: black;
 }
 .intro .action:hover {
-  background: #ffea99;
+  background: #e2e2e2;
 }
 .intro .secondary-link {
   color: white;
@@ -560,21 +540,21 @@ footer strong {
 .shortcuts a {
   border-top: 1px solid #bbb;
 }
-.shortcuts svg {
+.shortcuts .shortcut-art {
   transition: transform 0.2s ease-out;
 }
-.shortcuts a:is(:hover, :focus-visible) svg {
+.shortcuts a:is(:hover, :focus-visible) .shortcut-art {
   transform: rotate(-9deg) translateY(-4px);
 }
 .food .listing a:focus-visible,
 .food .listing a:hover {
-  background: #eff5ff;
+  background: #f0f0f0;
 }
 .food .listing a strong {
   font-variant-numeric: tabular-nums;
 }
 .food .listing a:active {
-  background: #d5e5ff;
+  background: #e2e2e2;
 }
 .food .listing a {
   transition: background 0.14s;
@@ -588,7 +568,9 @@ footer strong {
     font-size: clamp(36px, 10.2vw, 60px);
   }
   .intro img {
-    max-height: clamp(225px, 67vw, 350px);
+    width: min(100%, 80vw, 417px);
+    align-self: center;
+    max-height: none;
   }
   .intro .links {
     gap: 6px 17px;
@@ -614,7 +596,7 @@ footer strong {
 @media (prefers-reduced-motion: no-preference) {
   @keyframes serve {
     from {
-      transform: translateY(13px) rotate(-6deg);
+      transform: translateY(8px);
     }
     to {
       transform: none;
@@ -626,10 +608,10 @@ footer strong {
   @supports (animation-timeline: view()) {
     @keyframes turn {
       from {
-        transform: rotate(-2deg);
+        transform: translateY(0);
       }
       to {
-        transform: rotate(9deg) scale(0.94);
+        transform: translateY(-8px);
       }
     }
     .intro img {
@@ -649,7 +631,7 @@ html {
   width: clamp(64px, 9vw, 118px);
   float: inline-end;
   margin-inline-start: 16px;
-  transform: rotate(-6deg);
+  transform: none;
 }
 .food .search-panel {
   clear: both;
@@ -661,23 +643,23 @@ html {
   font-weight: 640;
 }
 .food .listing a strong {
-  color: #1547ac;
+  color: #000;
 }
 .guide .portion {
-  background: #1547bc;
+  background: #161616;
   color: white;
 }
 .guide .portion dl div {
-  border-color: #7496e6;
+  border-color: #545454;
 }
 .guide .portion h2 {
-  color: #ffe477;
+  color: #fff;
 }
 .guide .effort:not([hidden]) {
-  background: #dfedff;
+  background: #fff;
 }
 main:has(#weight) .panel {
-  background: #e5efff;
+  background: #fff;
 }
 @media (max-width: 480px) {
   .chapter {
@@ -714,11 +696,9 @@ main:has(#weight) .panel {
   align-items: center;
 }
 .guide .recipe-list li {
-  padding-block: 16px 24px;
+  padding-block: 0;
 }
-.guide .recipe-list p {
-  margin: -10px 20px 0 110px;
-}
+
 @media (max-width: 760px) {
   .guide .dish-intro {
     display: block;
@@ -734,9 +714,6 @@ main:has(#weight) .panel {
   .guide .recipe-list a {
     grid-template-columns: 60px minmax(0, 1fr) 18px;
     gap: 12px;
-  }
-  .guide .recipe-list p {
-    margin: 12px 0 0;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -769,5 +746,406 @@ main:has(#weight) .panel {
   ::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
+  }
+}
+:root {
+  --negative: #c92727;
+  --disabled: #e8e8e8;
+  --inactive: #757575;
+  --radius: 12px;
+  --control: 52px;
+  --compact: 48px;
+}
+.symbol,
+.globe {
+  display: inline-block;
+  inline-size: 24px;
+  block-size: 24px;
+  flex: none;
+  aspect-ratio: 1/1;
+  vertical-align: middle;
+  pointer-events: none;
+}
+header img,
+footer img {
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  flex: none;
+}
+.preferences summary {
+  gap: 4px;
+  min-width: 48px;
+}
+.preferences summary .globe,
+.preferences summary .symbol {
+  width: 20px;
+  height: 20px;
+}
+.preferences[open] .chevron-down {
+  transform: rotate(180deg);
+}
+:dir(rtl):is(.arrow-left, .arrow-right) {
+  transform: scaleX(-1);
+}
+.arrow-left {
+  margin-inline-end: 4px;
+}
+footer a {
+  gap: 6px;
+}
+.intro img {
+  aspect-ratio: 620/520;
+  max-width: 100%;
+  object-fit: contain;
+}
+.chapter,
+.shortcuts .shortcut-art {
+  aspect-ratio: 1;
+  flex: none;
+  object-fit: contain;
+}
+.dish-art {
+  aspect-ratio: 220/200;
+  object-fit: contain;
+}
+.guide .recipe-list a {
+  grid-template-columns: 92px minmax(0, 1fr) 24px;
+}
+@media (max-width: 760px) {
+  .guide .recipe-list a {
+    grid-template-columns: 60px minmax(0, 1fr) 24px;
+  }
+}
+.intro h1 em {
+  font-weight: inherit;
+  box-shadow: inset 0 -0.095em 0 #999;
+}
+.intro .action,
+.action,
+button,
+.food button {
+  border-radius: var(--radius);
+  min-height: var(--control);
+  padding: 12px 20px;
+  gap: 8px;
+  line-height: 1.25;
+  font-weight: 600;
+  justify-content: center;
+  margin-top: 0;
+}
+.panel button {
+  margin-top: 24px;
+}
+.food button {
+  min-height: var(--compact);
+  padding-inline: 16px;
+}
+.action .symbol,
+button .symbol {
+  width: 20px;
+  height: 20px;
+}
+.action:hover .symbol,
+.shortcuts a:hover .symbol {
+  translate: 2px 0;
+}
+:dir(rtl):is(.action, .shortcuts a):hover .symbol {
+  translate: -2px 0;
+}
+.action .symbol,
+.shortcuts .symbol {
+  transition: translate 0.2s;
+}
+button:disabled,
+.food button:disabled {
+  background: var(--disabled);
+  color: var(--inactive);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.panel,
+.food .search-panel,
+.food .portion,
+.guide .effort:not([hidden]) {
+  background: white;
+  padding: 0;
+  border-radius: 0;
+}
+.panel,
+.food .portion {
+  border-block-start: 1px solid var(--line);
+  padding-top: 24px;
+}
+input,
+select,
+.food .filters select {
+  background-color: var(--wash);
+  border: 2px solid transparent;
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  min-height: var(--control);
+  line-height: 1.5;
+  margin-top: 8px;
+  font-size: 16px;
+}
+input:hover,
+select:hover {
+  background-color: #e8e8e8;
+}
+input:focus,
+select:focus {
+  border-color: var(--ink);
+  outline: none;
+}
+input[aria-invalid="true"],
+.food input[aria-invalid="true"],
+input:user-invalid {
+  border-color: var(--negative);
+  outline: none;
+}
+input:disabled,
+select:disabled {
+  background-color: var(--disabled);
+  color: var(--inactive);
+}
+.search-field {
+  position: relative;
+  display: block;
+  margin-top: 8px;
+}
+.search-field input {
+  border-radius: 999px;
+  padding-inline-start: 48px;
+  margin: 0;
+}
+.search-field .symbol {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+.food .secondary,
+.food .portion button[aria-pressed="false"] {
+  background: var(--wash);
+  color: var(--ink);
+  border: 0;
+}
+.food .secondary:hover,
+.food .portion button[aria-pressed="false"]:hover {
+  background: var(--accent);
+}
+.food .portion button[aria-pressed="true"] {
+  background: black;
+  color: white;
+}
+.food tr:first-child td span {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+.food .categories a,
+.guide .portion,
+.scope,
+output {
+  border-radius: var(--radius);
+}
+.guide .portion {
+  background: #161616;
+}
+.guide .portion p {
+  color: #fff;
+}
+.guide .portion small {
+  color: #f0f0f0;
+}
+.guide .efforts a,
+.guide summary,
+.groups a,
+.guide .ingredient-list a {
+  min-height: 48px;
+}
+main > a:first-child,
+.guide > a:first-child {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+}
+@media (max-width: 420px) {
+  .intro .action {
+    padding-inline: 14px;
+    font-size: 14px;
+  }
+  .food .filters select {
+    padding-inline: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .symbol {
+    transition: none !important;
+    translate: none !important;
+  }
+}
+
+main select,
+main .food .filters select,
+.food .filters select {
+  appearance: none;
+  padding-inline-end: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m8 10 4 4 4-4' stroke='black' fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 24px;
+}
+select:dir(rtl) {
+  background-position: left 12px center;
+}
+input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='%23545454'/%3E%3Cpath stroke='white' stroke-width='2' d='m9 9 6 6m0-6-6 6'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+main :is(input, select):focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: none;
+}
+main input:is([aria-invalid="true"], :user-invalid):focus-visible {
+  border-color: var(--negative);
+}
+.guide .deck {
+  margin-block: 12px 20px;
+}
+.guide .effort:not([hidden]) {
+  gap: 16px;
+  margin: 24px 0 0;
+}
+.guide .effort label,
+#activity-filter label {
+  font:
+    600 16px/24px Inter,
+    Arial,
+    sans-serif;
+}
+#effort-status:empty,
+#activity-filter p:empty {
+  display: none;
+}
+#effort-status,
+#activity-filter p {
+  font-size: 14px;
+  line-height: 20px;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+#activity-filter {
+  margin-top: 24px;
+}
+.guide .efforts caption {
+  font-size: 18px;
+  line-height: 24px;
+  margin: 0 0 8px;
+}
+.guide .efforts :is(th, td) {
+  vertical-align: top;
+  padding-block: 12px;
+  line-height: 24px;
+}
+.guide .efforts a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 32px;
+  margin: 0;
+  font-weight: 500;
+}
+.guide .efforts thead th {
+  font-size: 14px;
+  color: var(--muted);
+}
+.guide .efforts th:first-child {
+  padding-inline-start: 0;
+  text-align: start;
+}
+.guide .efforts :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+@media (forced-colors: active) {
+  main select,
+  .food .filters select {
+    appearance: auto;
+    background-image: none;
+  }
+  main :is(input, select):focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+.guide .recipe-list a {
+  padding-block: 28px;
+  gap: 24px;
+}
+.guide .recipe-copy {
+  display: grid;
+  row-gap: 12px;
+}
+.guide .recipe-list a strong {
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+.guide .recipe-copy p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.guide h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.guide .deck {
+  font-size: 18px;
+  line-height: 28px;
+  margin: 16px 0 28px;
+}
+@media (max-width: 760px) {
+  .guide .recipe-list a {
+    grid-template-columns: 52px minmax(0, 1fr) 24px;
+    gap: 12px;
+    padding-block: 24px;
+    align-items: start;
+  }
+  .guide .recipe-list a strong {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .guide .recipe-list .dish-art {
+    width: 52px;
+    height: auto;
+  }
+  .guide .recipe-copy {
+    display: contents;
+  }
+  .guide .recipe-copy p {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .guide .recipe-list .symbol {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
   }
 }

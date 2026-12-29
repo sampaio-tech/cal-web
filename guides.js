@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 import { recipeArt } from "./recipe-art.js";
 import { activities, dishes } from "./guide-data.js";
 
@@ -154,7 +155,7 @@ function exerciseTable(i) {
  <label>${i ? "Minutes" : "Minutos"}<input required inputmode="numeric" name="minutes" maxlength="4" value="30"></label>
  <button>${i ? "Update" : "Atualizar"}</button></form>
  <p id="effort-status" role="status"></p>
- <div id="activity-filter" hidden><label>${i ? "Filter by activity or reference code" : "Filtrar por atividade ou código da fonte"}<input type="search" maxlength="64" aria-controls="activities"></label><p role="status"></p></div>
+ <div id="activity-filter" hidden><label>${i ? "Filter by activity or reference code" : "Filtrar por atividade ou código da fonte"}<span class="search-field">${icon("search")}<input type="search" maxlength="64" aria-controls="activities"></span></label><p role="status"></p></div>
  <table id="activities" class="efforts"><caption>${i ? "Example for 70 kg and 30 minutes" : "Exemplo para 70 kg e 30 minutos"}</caption><thead><tr><th scope="col">${i ? "Activity" : "Atividade"}</th><th scope="col">MET</th><th scope="col">kcal</th></tr></thead><tbody>${rows}</tbody></table>
  <h2>${i ? "Reading this table" : "Como ler a tabela"}</h2>
  <p>${i ? "One standard metabolic equivalent (MET) is approximately 1 kcal per kilogram per hour. Multiply the listed MET by weight in kg and minutes divided by 60. For example, 3.8 × 70 × 30 ÷ 60 gives 133 kcal. Each row describes a separate activity." : "Um equivalente metabólico padrão (MET) corresponde a cerca de 1 kcal por quilo por hora. Multiplique o MET pelo peso em kg e pelos minutos divididos por 60. Por exemplo, 3,8 × 70 × 30 ÷ 60 resulta em 133 kcal. Cada linha corresponde a uma atividade independente."}</p>
@@ -197,7 +198,7 @@ export function renderGuides(render, foods) {
           locale,
           schema,
         );
-        return `<li><a href="${path}">${recipeArt(dish.id)}<strong>${copy.title}</strong><span aria-hidden="true">↗</span></a><p>${copy.intro}</p></li>`;
+        return `<li><a href="${path}">${recipeArt(dish.id)}<div class="recipe-copy"><strong>${copy.title}</strong><p>${copy.intro}</p></div><span aria-hidden="true">↗</span></a></li>`;
       })
       .join("");
     render(

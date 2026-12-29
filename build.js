@@ -1,3 +1,4 @@
+import { icon, withSymbols } from "./icons.js";
 import { home, headingArt } from "./home.js";
 import { renderGuides } from "./guides.js";
 import { webFoods } from "./market-data.js";
@@ -191,8 +192,8 @@ ${previewCatalog ? '<link rel="stylesheet" href="/foods.css"><link rel="styleshe
 <body class="${previewCatalog && (route === "/" || route === "/en-us/") ? "landing" : ""}">
 <div class="shell"><header><a href="${copy.root}">${mark}MacroSecret</a><nav>${previewCatalog ? (locale === "pt-BR" ? '<a href="/alimentos/">Alimentos</a><a href="/receitas/">Receitas</a><a href="/exercicios/">Exercícios</a> ' : '<a href="/en-us/foods/">Foods</a><a href="/en-us/recipes/">Recipes</a><a href="/en-us/exercises/">Exercises</a> ') : ""}<a href="${copy.directory}">${copy.tools}</a></nav></header>
 ${settings}</div>
-<main>${content}</main>
-<footer><strong>${mark}MacroSecret</strong> <a href="${copy.root}">${copy.home} ↑</a></footer>
+<main>${withSymbols(content)}</main>
+<footer><strong>${mark}MacroSecret</strong> <a href="${copy.root}">${copy.home}${icon("arrow-up")}</a></footer>
 </body></html>`,
     );
   }

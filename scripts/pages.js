@@ -35,6 +35,7 @@ const assets = [
   "foods.css",
   "inter.woff2",
   "inter-license.txt",
+  "baseweb-icons-MIT.txt",
   "mark.svg",
   "plate.svg",
   "food-model.js",

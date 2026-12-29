@@ -88,6 +88,7 @@ const assets = new Set([
   "plate.svg",
   "inter.woff2",
   "inter-license.txt",
+  "baseweb-icons-MIT.txt",
   ...(production
     ? []
     : [

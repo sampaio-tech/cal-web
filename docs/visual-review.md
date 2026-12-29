@@ -46,3 +46,20 @@ paired labels and prominent actions. Figma Starter blocked the screenshot
 request and the public Gallery page returned an access error. Never imply
 pixel-level approval. There are no standalone article or legal templates
 in this checkout. Do not create empty routes to suggest coverage.
+
+## Accepted identity and geometry · 2026-12-28
+
+Pedro approved the scanner mark and MacroSecret wordmark shown at f8d5057.
+Preserve mark.svg, name and masthead typography. The plate remains separate artwork.
+Use original paths for the food and cutlery, mirrored scanner corners and a neutral field.
+Interface arrows, search and chevron use Base Web paths under the included MIT notice.
+Shortcut illustrations come from Sampaio Tech Base 5acbe63.
+
+[Uber estimates](https://www.uber.com/global/pt-br/price-estimate/) measured 52/64
+and 36/44 headings and 16/24 inputs at 1366 CSS pixels. Use bundled licensed Inter
+instead of proprietary Uber Move. Check [Input](https://baseweb.design/components/input/),
+[Select](https://baseweb.design/components/select/) and [type](https://baseweb.design/components/typography/).
+Keep native keyboard handling, a single focus edge, 12 px feedback spacing and
+12 px between recipe title and deck even with wrapped titles. After generating Pages,
+run node scripts/review-components.js /path/to/private-review for both languages.
+Compare normal and reduced motion. Inspect graphics and keyboard focus visually.

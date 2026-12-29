@@ -1,3 +1,4 @@
+import { icon } from "./icons.js";
 import { createHash } from "node:crypto";
 import {
   pageSize,
@@ -154,7 +155,7 @@ function search(c) {
  <div class="search-panel">
  <fieldset disabled data-food="controls">
  <div class="filters">
- <label>${c.search}<input type="search" data-food="query" maxlength="90" autocomplete="off"></label>
+ <label>${c.search}<span class="search-field">${icon("search")}<input type="search" data-food="query" maxlength="90" autocomplete="off"></span></label>
  <label>${c.market}<select data-food="market"><option value="">${c.all}</option><option value="BR">Brasil</option><option value="US">United States</option></select></label>
  <label>${c.filter}<select data-food="category"><option value="">${c.any}</option>${categories(
    webFoods,
