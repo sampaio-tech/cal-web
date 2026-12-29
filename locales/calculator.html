@@ -1,0 +1,38 @@
+<a href="/#ferramentas">← Todas as ferramentas</a>
+<h1>Calculadora de IMC</h1>
+<p>Para adultos a partir de 20 anos. O cálculo acontece no seu navegador.</p>
+<div class="columns">
+  <section class="panel">
+    <h2>Suas medidas</h2>
+    <noscript>Ative o JavaScript para calcular ou use a fórmula abaixo.</noscript>
+    <form autocomplete="off" method="post">
+      <label>Unidades<select name="units">
+        <option value="metric">Quilos e centímetros</option>
+        <option value="imperial">Libras e polegadas</option>
+      </select></label>
+      <label>Idade em anos completos<input name="age" inputmode="numeric" pattern="[0-9]+" required></label>
+      <label><span id="weight" data-metric="Peso (kg)" data-imperial="Peso (lb)">Peso (kg)</span>
+        <input name="weight" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" required></label>
+      <label><span id="height" data-metric="Altura (cm)" data-imperial="Altura (pol)">Altura (cm)</span>
+        <input name="height" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" required></label>
+      <button disabled>Calcular IMC <span>→</span></button>
+      <output aria-live="polite" aria-atomic="true"></output>
+    </form>
+    <div hidden id="messages" data-age="Informe a idade em anos completos."
+      data-invalid="Confira o peso e a altura. Use valores positivos nas unidades selecionadas."
+      data-percentile="Antes dos 20 anos, não use a tabela adulta. Dos 2 aos 19 anos, consulte a referência por idade e sexo abaixo."
+      data-range="Faixa aproximada de peso saudável pela tabela para essa altura, de {lower} kg até o limite superior exclusivo de {upper} kg. Não é uma meta individual."></div>
+  </section>
+  <section>
+    <h2>Como interpretar</h2>
+    <table><thead><tr><th>Classificação</th><th>IMC (kg/m²)</th></tr></thead>
+      <tbody>{{categories}}</tbody></table>
+    <p>Divida o peso em quilos pela altura em metros ao quadrado. A classificação usa o valor antes do arredondamento.</p>
+    <p>O IMC é uma estimativa de triagem. Não distingue músculo de gordura, não serve para avaliar ganho de peso na gestação e não substitui uma avaliação profissional.</p>
+    <p>Dos 2 aos 19 anos, a interpretação depende do percentil para idade e sexo.</p>
+    <p>Referências do CDC em inglês</p>
+    <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html">Faixas para adultos</a> ·
+    <a href="https://www.cdc.gov/bmi/child-teen-calculator/index.html">Percentis dos 2 aos 19 anos</a>
+  </section>
+</div>
+<script type="module" src="/interaction.js"></script>

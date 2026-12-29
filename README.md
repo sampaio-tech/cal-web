@@ -1,0 +1,30 @@
+# MacroSecret web
+
+Static Brazilian Portuguese health tools. The home page lists 27 topics across three groups, matching the [reference directory](https://www.calculator.net/fitness-and-health-calculator.html). Only the adult body mass index tool is live in this build. Planned tools have no links, fabricated results or sitemap entries.
+
+## Run and review
+
+Use Node 22 or newer. Production HTML, styles, JSON and browser modules have no third-party runtime dependencies.
+
+```sh
+npm ci
+npm test
+npm run review
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open http://localhost:8080/ and follow the primary action. Browser review requires Python 3 and installed Google Chrome. It covers widths 320, 390, 768 and 1366, comma input, keyboard submission, unit switching, age gating, stale results, overflow and static reference content with scripting disabled. Inspect local captures under node_modules/.review. Responsive Chrome tests do not establish device or screen reader parity.
+
+For a release, set SITE_ORIGIN to the verified HTTPS origin without a trailing slash before running npm run build in a clean checkout. Only dist is intended for static hosting. The default localhost preview blocks indexing. Verify canonical links, JSON-LD, robots, sitemap and cache headers on the target before release. No domain or deployment is configured. Add reciprocal hreflang only with real translations. Split the sitemap by content family when catalogs arrive.
+
+## Evidence and limits
+
+[CDC adult categories](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html) apply from age 20. Weight in kilograms divided by squared height in meters determines the unrounded category. The displayed weight interval multiplies squared height by 18.5 inclusive and 25 exclusive. Values are rounded for display. [NIST conversion factors](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors) give 0.45359237 kg per pound and 0.0254 m per inch. Screening cannot distinguish body composition or guide pregnancy weight gain. No diagnosis or personal target is inferred.
+
+The adult tool suppresses results below 20 and refers ages 2–19 to the [CDC percentile calculator](https://www.cdc.gov/bmi/child-teen-calculator/index.html). In-site pediatric curves, BMI Prime and ponderal index remain pending evidence and dedicated tests. Calculations require JavaScript. The formula, table, limitations, references and navigation remain available without it. Inputs stay in memory. Form submission is blocked by content security policy.
+
+## Design and change control
+
+The visual direction uses system fonts, ink on neutral surfaces, a lime focus area, a contrasting blue focus outline and an original inline scale illustration. Source is locales/home.html, viewBox 320 × 300, revision 1, first-party artwork with distribution rights retained by the project. No external asset downloads or third-party marks. Responsive columns collapse at 760 CSS pixels. The form clears stale output, resets measurements on unit changes and announces results without animation. Preserve labeled controls, keyboard paths and visible focus. Review long text, zoom and real mobile keyboards before release.
+
+Each new tool needs primary references, population limits, unit and boundary tests, static explanatory text and a reviewed interactive path. Preserve stable URLs. Articles, public nutrition and exercise search, recipe pages and app store links depend on verified data and destinations.
