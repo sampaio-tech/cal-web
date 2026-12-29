@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 const bytes = readFileSync(process.argv[2]);
 assert.equal(
   createHash("sha256").update(bytes).digest("hex"),
-  "a9d9894495679e3f90ddda27009a1615d6c73c0fe3895a1015912810d5f6d40d",
+  "fe998b54e060e9cd6aef3798f5e971c9b942f5e79dd33356e7a8ef4e214b5070",
 );
 const fields = [
   "dataset",

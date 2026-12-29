@@ -3,11 +3,12 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 
 export const sourceDigest =
-  "efc54d59b797b92613ac2a4abb8cdfae65bec533cbb40fb7066896f4580a341b";
+  "eea13788357b238758a6be4e00091425a83b60409013361e7a2f27f9fe748139";
 const taco = "a66b8ec528daeabc63bc2b015fc9bd8c6d76b941c2fc0ed93a4311d449302d14";
 const batch =
   "aa49a31287fe6d48fc2c808dbb71328d359d74c80d888ea40896485e92b9d4c1";
 const originals = {
+  1879205: "532814c6b9c71b1f982bb43895804ca87f5deeed884e38a4011d517a124938a4",
   2346402: "65e17f1ad95e9c5dbb042ec4d0a5e9dc4898cd771c94dfc994e58c990e8b9403",
   356554: "c99132e7a46a52af4e406b7c0d5288b663b2dead2cc272295f48d77566d9aa8e",
   2709078: "c2d9498abab8fc88a43685e7b1acfd2a92aa11126594bb3890f53505f4defdd0",
@@ -165,8 +166,8 @@ export function loadSnapshot(bytes) {
     "Catalog snapshot changed. Revalidate original sources.",
   );
   const foods = JSON.parse(bytes).map(candidate);
-  assert.equal(new Set(foods.map((food) => food.id)).size, 602);
-  assert.equal(foods.length, 602);
+  assert.equal(new Set(foods.map((food) => food.id)).size, 603);
+  assert.equal(foods.length, 603);
   return foods;
 }
 export const webFoods = loadSnapshot(

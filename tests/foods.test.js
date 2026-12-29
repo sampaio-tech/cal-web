@@ -2,15 +2,15 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { candidate, loadSnapshot, webFoods } from "../market-data.js";
-import { amount, portion, filterFoods } from "../public/food-model.js";
+import { gtin, amount, portion, filterFoods } from "../public/food-model.js";
 import { marketArtifacts, generateFoods } from "../food-pages.js";
 const rows = JSON.parse(readFileSync("data/food-candidates.json"));
 const rice = webFoods.find((item) => item.id === "taco-3");
 
 test("snapshot counts, quarantine and identities stay exact", () => {
   assert.equal(webFoods.filter((item) => item.market === "BR").length, 587);
-  assert.equal(webFoods.filter((item) => item.market === "US").length, 15);
-  assert.equal(new Set(webFoods.map((item) => item.path)).size, 602);
+  assert.equal(webFoods.filter((item) => item.market === "US").length, 16);
+  assert.equal(new Set(webFoods.map((item) => item.path)).size, 603);
   assert.equal(rice.name, "Arroz, tipo 1, cozido");
   assert.equal(rice.energy, 128.258);
   assert.equal(webFoods.find((item) => item.id === "taco-561").energy, 76.424);
@@ -107,7 +107,7 @@ test("indexes and all static pages remain linked and unpromoted", () => {
 });
 test("GTIN preserves zeros and exact product matches precede regional preferences", () => {
   const products = webFoods.filter((row) => row.barcode);
-  assert.equal(products.length, 5);
+  assert.equal(products.length, 6);
   for (const product of products) {
     const decoy = { market: "BR", name: product.barcode };
     assert.equal(
@@ -160,4 +160,20 @@ test("immutable paths match exact payloads and mutable indexes require revalidat
           ".json\n  Cache-Control: public, max-age=0, must-revalidate",
       ),
     );
+});
+test("USDA 1879205 is identified by product, independent of region or UI language", () => {
+  for (const text of ["016346132626", "0016346132626", "00016346132626"]) {
+    assert.equal(gtin(text), "00016346132626");
+    const results = filterFoods(webFoods, { text, order: ["BR", "US"] });
+    assert.equal(results.length, 1);
+    const [row] = results;
+    assert.deepEqual(
+      [row.id, row.market, row.name, row.energy],
+      ["fdc-1879205", "US", "THORNTONS, 70% DARK CHOCOLATE", 567],
+    );
+    assert.deepEqual(filterFoods(webFoods, { text, market: "BR" }), []);
+  }
+  for (const text of ["016346132627", "012345678905", "000016346132626"])
+    assert.deepEqual(filterFoods(webFoods, { text }), []);
+  assert.equal(gtin(16346132626), null);
 });

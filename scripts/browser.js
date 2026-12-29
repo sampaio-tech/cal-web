@@ -38,7 +38,9 @@ try {
         );
         await page.screenshot({
           path: "node_modules/.review/" + name + width + ".png",
-          fullPage: true,
+          fullPage: !["unknown", "gtin", "food-search", "food-detail"].includes(
+            name,
+          ),
         });
       };
       if (process.argv.includes("--foods")) {

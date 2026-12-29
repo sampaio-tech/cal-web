@@ -1,3 +1,4 @@
+import { normalize } from "./food-model.js";
 import { parseDecimal } from "./locale.js";
 const form = document.querySelector("#effort");
 const locale = document.documentElement.lang;
@@ -55,3 +56,22 @@ form.addEventListener("submit", (event) => {
     : "Estimativas de energia atualizadas.";
 });
 form.hidden = false;
+
+const filter = document.getElementById("activity-filter");
+const search = filter.querySelector("input");
+search.addEventListener("input", () => {
+  const query = normalize(search.value);
+  let count = 0;
+  for (const row of rows) {
+    row.hidden = !normalize(row.cells[0].textContent).includes(query);
+    if (!row.hidden) count++;
+  }
+  filter.querySelector("p").textContent = count
+    ? english
+      ? count + " of " + rows.length
+      : count + " de " + rows.length
+    : english
+      ? "No matches. Clear the filter to see all activities."
+      : "Nenhuma atividade encontrada. Limpe o filtro para ver todas.";
+});
+filter.hidden = false;

@@ -70,6 +70,27 @@ try {
         const row = page.locator('.efforts tr[data-met="3.8"] td').last();
         assert.equal(await row.innerText(), "133");
         await inspect("effort");
+        const filter = page.locator("#activity-filter input");
+        await filter.fill(en ? "walk" : "caminhada");
+        assert.equal(
+          await page.locator(".efforts tbody tr:visible").count(),
+          3,
+        );
+        await filter.fill("17190");
+        assert.equal(
+          await page.locator(".efforts tbody tr:visible").count(),
+          1,
+        );
+        await filter.fill("99999");
+        assert.equal(
+          await page.locator(".efforts tbody tr:visible").count(),
+          0,
+        );
+        await filter.fill("");
+        assert.equal(
+          await page.locator(".efforts tbody tr:visible").count(),
+          15,
+        );
         const mass = page.locator("[name=mass]");
         const minutes = page.locator("[name=minutes]");
         await mass.fill(en ? "70.5" : "70,5");

@@ -14,6 +14,22 @@ export async function reviewFoods(page, origin, check) {
   assert.match(await links.first().getAttribute("href"), /en-us\/foods\/fdc-/);
   await page.getByLabel("País atual").selectOption("");
   await page.locator("summary").click();
+  for (const code of ["016346132626", "0016346132626", "00016346132626"]) {
+    await field("query").fill(code);
+    assert.equal(await links.count(), 1);
+    assert.equal(
+      await links.first().getAttribute("href"),
+      "/en-us/foods/fdc-1879205/",
+    );
+  }
+  await check("gtin");
+  await field("query").fill("012345678905");
+  assert.equal(await links.count(), 0);
+  await check("unknown");
+  await field("by-name").click();
+  assert.ok(
+    await field("query").evaluate((input) => input === document.activeElement),
+  );
   await field("query").fill("082063199112");
   assert.equal(await links.count(), 1);
   assert.match(
@@ -29,12 +45,21 @@ export async function reviewFoods(page, origin, check) {
   await field("query").fill("arroz tipo 1");
   await check("food-search");
   await page.locator('a[href="/alimentos/taco-3/"]').click();
+  await page.waitForURL("**/alimentos/taco-3/", {
+    waitUntil: "load",
+    timeout: 10000,
+  });
   await page.getByRole("button", { name: "50 g", exact: true }).click();
   assert.equal(await page.locator("#energy").innerText(), "64,129 kcal");
   await page.locator("#grams").fill("0");
   assert.equal(await page.locator("#energy").innerText(), "—");
   await page.locator("#grams").fill("100");
   await check("food-detail");
+  await page
+    .getByRole("link", { name: "Arroz e feijão com tomate e salsa" })
+    .click();
+  assert.match(page.url(), /receitas[/]arroz-feijao/);
+  await page.goBack();
   await page
     .getByRole("link", { name: "Cereais e derivados", exact: true })
     .click();

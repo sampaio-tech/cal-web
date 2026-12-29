@@ -1,4 +1,4 @@
-import { filterFoods, amount, pageSize } from "./food-model.js";
+import { gtin, filterFoods, amount, pageSize } from "./food-model.js";
 import { marketOrder } from "./locale.js";
 
 const field = (name) => document.querySelector('[data-food="' + name + '"]');
@@ -37,9 +37,23 @@ function update() {
       return link;
     });
   field("results").replaceChildren(...rows);
-  field("status").textContent = matches.length
-    ? matches.length + " " + messages.count + " · " + (page + 1) + " / " + pages
-    : messages.empty;
+  const raw = field("query").value.trim();
+  const missing = !matches.length && /^[0-9]{8,}$/.test(raw);
+  field("by-name").hidden = !missing;
+  field("reset").hidden = missing;
+  field("status").textContent = missing
+    ? gtin(raw)
+      ? messages.unknown
+      : messages.invalid
+    : matches.length
+      ? matches.length +
+        " " +
+        (matches.length === 1 ? messages.single : messages.count) +
+        " · " +
+        (page + 1) +
+        " / " +
+        pages
+      : messages.empty;
   field("previous").disabled = page === 0;
   field("next").disabled = page + 1 >= pages;
   field("paging").hidden = pages < 2;
@@ -142,5 +156,6 @@ field("reset").onclick = () => {
   reset();
   field("query").focus();
 };
+field("by-name").onclick = field("reset").onclick;
 field("search").hidden = false;
 load();

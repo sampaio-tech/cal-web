@@ -54,3 +54,11 @@ The verifier parses every HTML document and checks internal paths and fragments,
 2. With owner authorization, use Cloudflare Workers & Pages → macrosecret-web → Deployments to roll back to the identified known-good version if supported and still eligible. Confirm the previous assets and rights remain valid. Never restore a withdrawn dataset.
 3. If no eligible version exists, revert the faulty change through a reviewed Git commit, run CI and use the same gated release flow. A first release has no previous version. Keep an unconnected service unconnected until its replacement passes verification.
 4. Repeat the checks above and document the outcome. Revoke and replace any exposed token. Avoid force pushes, DNS modifications and bypasses of the protected environment.
+
+## Reviewer eligibility check
+
+On 2026-12-28 the GitHub API reported PUBLIC visibility for cal-web and
+the Free organization plan. [Environment rules](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
+allow required reviewers in this combination. This check establishes
+eligibility only. Recheck both before release, especially after visibility
+changes. Keep production disabled until reviewer enforcement is verified.

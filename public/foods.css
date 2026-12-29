@@ -164,7 +164,25 @@
 }
 @media (max-width: 760px) {
   .food .filters {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .food .filters label:first-child {
+    grid-column: 1/-1;
+  }
+  .food .filters select {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  .food .search-panel {
+    margin-block: 16px;
+  }
+  .food .search-panel .actions {
+    margin-block: 12px 0;
+  }
+  .food [data-food="by-name"] {
+    margin-top: 12px;
   }
   .food button {
     font-size: 0.95rem;
@@ -190,4 +208,13 @@
 .food .listing,
 .food .categories {
   min-width: 0;
+}
+@media (max-width: 420px) {
+  .food #portion-controls .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .food #portion-controls button {
+    justify-content: center;
+  }
 }

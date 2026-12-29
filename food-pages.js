@@ -5,6 +5,7 @@ import {
   normalize,
   nutrientKeys,
 } from "./public/food-model.js";
+import { dishes } from "./guide-data.js";
 import { webFoods } from "./market-data.js";
 
 const copy = {
@@ -19,7 +20,7 @@ const copy = {
     description:
       "Consulte os valores por 100 g da parte comestível. Os nomes e as categorias seguem as fontes originais.",
     search: "Alimento ou código de barras",
-    market: "País da referência",
+    market: "País",
     filter: "Categoria",
     all: "Todos",
     any: "Todas",
@@ -27,6 +28,10 @@ const copy = {
     previous: "Anterior",
     next: "Próxima",
     count: "resultados",
+    single: "resultado",
+    unknown: "Código não encontrado com estes filtros.",
+    invalidCode: "Confira os dígitos do código de barras.",
+    byName: "Buscar pelo nome",
     empty: "Nenhum alimento encontrado. Tente outro nome ou remova os filtros.",
     error:
       "Não foi possível carregar a busca. Navegue pelas categorias abaixo.",
@@ -68,14 +73,18 @@ const copy = {
     description:
       "Compare values per 100 g of edible food. Names and categories remain in their original language.",
     search: "Food or barcode",
-    market: "Reference country",
+    market: "Country",
     filter: "Category",
-    all: "All countries",
-    any: "All categories",
+    all: "All",
+    any: "All",
     clear: "Clear",
     previous: "Previous",
     next: "Next",
     count: "results",
+    single: "result",
+    unknown: "No barcode match with these filters.",
+    invalidCode: "Check the barcode digits.",
+    byName: "Search by name",
     empty: "No matching foods. Try another term or clear the filters.",
     error: "Search could not load. Browse categories below.",
     retry: "Try again",
@@ -141,7 +150,7 @@ const recordsByCountry = Object.fromEntries(
 );
 
 function search(c) {
-  return `<div hidden data-food="search" data-count="${c.count}" data-empty="${c.empty}" data-error="${c.error}">
+  return `<div hidden data-food="search" data-invalid="${c.invalidCode}" data-single="${c.single}" data-unknown="${c.unknown}" data-count="${c.count}" data-empty="${c.empty}" data-error="${c.error}">
  <div class="search-panel">
  <fieldset disabled data-food="controls">
  <div class="filters">
@@ -153,13 +162,32 @@ function search(c) {
    .map((category) => "<option>" + escape(category) + "</option>")
    .join("")}</select></label></div>
  <div class="actions"><p data-food="status" tabindex="-1" role="status">${c.loading}</p><button class="secondary" data-food="reset">${c.clear}</button></div>
- </fieldset>
+ <button hidden type="button" data-food="by-name">${c.byName}</button></fieldset>
  <button hidden data-food="retry">${c.retry}</button></div>
  <div class="listing" data-food="results"></div>
  <div hidden class="pagination" data-food="paging"><button data-food="previous">${c.previous}</button><button data-food="next">${c.next}</button></div>
  </div><p data-food="fallback">${c.emptyInitial}</p><script type="module" src="/food-search.js"></script>`;
 }
 function detail(food, c) {
+  const related = dishes.filter((d) =>
+    d.ingredients.some(
+      ([key, , prep]) => food.id === "taco-" + key && food.preparation === prep,
+    ),
+  );
+  const recipes = related.length
+    ? '<h2>Receitas com este alimento</h2><div class="categories">' +
+      related
+        .map(
+          (d) =>
+            '<a href="/receitas/' +
+            d.pt.slug +
+            '/">' +
+            escape(d.pt.title) +
+            "</a>",
+        )
+        .join("") +
+      "</div>"
+    : "";
   const nutrients = Object.fromEntries(
     nutrientKeys.map((key) => [key, food[key]]),
   );
@@ -177,7 +205,7 @@ function detail(food, c) {
  <section><h2>${c.source}</h2><p><a href="${escape(food.sourceUrl)}">${escape(food.attribution)}</a></p>
  <dl>${food.barcode ? "<dt>GTIN</dt><dd>" + food.barcode + "</dd>" : ""}<dt>${c.record}</dt><dd>${escape(food.sourceId)}</dd><dt>${c.release}</dt><dd>${escape(c.edition ?? food.edition)}</dd></dl>
  <p>${c.reference}</p><a href="${escape(food.terms)}">${c.rights}</a></section>
- </div><script type="module" src="/portion.js"></script>`;
+ </div>${recipes}<script type="module" src="/portion.js"></script>`;
 }
 export function generateFoods(render) {
   const paths = new Map();
