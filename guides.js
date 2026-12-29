@@ -6,9 +6,30 @@ const roots = ["/receitas/", "/en-us/recipes/"];
 const training = ["/exercicios/", "/en-us/exercises/"];
 const tags = ["pt-BR", "en-US"];
 const pair = (id, [source, path]) => ({ id, source, path });
+const slugs = {
+  12020: ["trote", "jogging"],
+  12030: ["corrida-8-km-h", "running-5-mph"],
+  17152: ["caminhada-leve", "easy-walk"],
+  17190: ["caminhada-moderada", "moderate-walk"],
+  17200: ["caminhada-rapida", "brisk-walk"],
+  18230: ["nado-livre-rapido", "fast-freestyle"],
+  18240: ["nado-livre-lento", "slow-freestyle"],
+  18255: ["nado-de-costas", "backstroke"],
+  18355: ["hidroginastica", "water-aerobics"],
+  "01010": ["pedalada-de-lazer", "leisure-cycling"],
+  "01016": ["pedalada-moderada", "moderate-cycling"],
+  "02054": ["musculacao", "weight-training"],
+  "02103": ["pilates-no-solo", "mat-pilates"],
+  "03040": ["danca-de-salao-lenta", "slow-ballroom"],
+  "03030": ["danca-de-salao-rapida", "fast-ballroom"],
+};
+const activityPath = (code, i) => training[i] + slugs[code][i] + "/";
 export const guidePairs = [
   pair("recipes", roots),
   pair("exercises", training),
+  ...activities.map(([code]) =>
+    pair("activity-" + code, [activityPath(code, 0), activityPath(code, 1)]),
+  ),
   ...dishes.map((d) =>
     pair(d.id, [roots[0] + d.pt.slug + "/", roots[1] + d.en.slug + "/"]),
   ),
@@ -136,6 +157,43 @@ function recipe(dish, i, foods) {
   return { markup, schema };
 }
 
+function effortForm(i) {
+  return `<form hidden id="effort" class="effort">
+ <label>${i ? "Weight" : "Peso"}<input inputmode="decimal" name="mass" required maxlength="9" value="70"></label>
+ <label>${i ? "Unit" : "Unidade"}<select name="unit"><option>kg</option><option>lb</option></select></label>
+ <label>${i ? "Minutes" : "Minutos"}<input required inputmode="numeric" name="minutes" maxlength="4" value="30"></label>
+ <button>${i ? "Update" : "Atualizar"}</button></form>
+ <p id="effort-status" role="status"></p>`;
+}
+function activityPage(i, activity) {
+  const [code, met, group, pt, en] = activity;
+  const name = i ? en : pt;
+  const value = format(met, i);
+  const title = name + (i ? " · Estimated calories" : " · Gasto estimado");
+  const description = i
+    ? `Estimate energy expenditure at ${value} MET for ${name.toLowerCase()}. Compare durations at your body weight.`
+    : `Estime o gasto a ${value} MET para ${name.toLowerCase()}. Compare durações para o seu peso.`;
+  const related = activities
+    .filter((a) => a !== activity)
+    .sort(
+      (a, b) =>
+        Number(b[2] === group) - Number(a[2] === group) ||
+        Math.abs(a[1] - met) - Math.abs(b[1] - met),
+    )
+    .slice(0, 3);
+  const markup = `<article class="guide activity">
+ <nav aria-label="${i ? "Breadcrumb" : "Caminho"}"><a href="${i ? "/en-us/" : "/"}">MacroSecret</a> / <a href="${training[i]}">${i ? "Exercises" : "Exercícios"}</a></nav>
+ <h1>${name}</h1><p class="deck">${value} MET · ${i ? "Adults aged 20–59 outside pregnancy" : "Adultos de 20 a 59 anos fora da gestação"}</p>
+ ${effortForm(i)}
+ <table class="efforts"><caption>${i ? "Example for 70 kg and 30 minutes" : "Exemplo para 70 kg e 30 minutos"}</caption><thead><tr><th>${i ? "Intensity" : "Intensidade"}</th><th>MET</th><th>kcal</th></tr></thead><tbody><tr data-met="${met}"><th scope="row">${met < 3 ? (i ? "Light" : "Leve") : met < 6 ? (i ? "Moderate" : "Moderada") : i ? "Vigorous" : "Vigorosa"}</th><td>${value}</td><td>${format(met * 35, i)}</td></tr></tbody></table>
+ <h2>${i ? "How duration changes the estimate" : "Como a duração afeta a estimativa"}</h2>
+ <p>${i ? "Multiply MET by weight in kilograms and minutes, then divide by 60. At 70 kg, 15 minutes gives" : "Multiplique o MET pelo peso em quilos e pelos minutos e divida por 60. Para 70 kg, 15 minutos correspondem a"} ${format(met * 17.5, i)} kcal. ${i ? "At the same intensity, 45 minutes gives" : "Na mesma intensidade, 45 minutos correspondem a"} ${format(met * 52.5, i)} kcal.</p>
+ <p>${i ? "This estimate includes resting energy. Count only time spent at the listed intensity. Breaks, technique and fitness change the actual expenditure. This is an educational estimate, not a training prescription." : "A estimativa inclui energia de repouso. Conte apenas o tempo na intensidade indicada. Pausas, técnica e condicionamento alteram o gasto real. O cálculo é educativo e não prescreve treino."}</p>
+ <p><a href="https://pacompendium.com/${group}/">Herrmann et al. · 2024 Adult Compendium · ${code}</a> · <a href="https://www.cdc.gov/physical-activity-basics/measuring/index.html">${i ? "CDC intensity thresholds" : "Faixas de intensidade do CDC"}</a></p>
+ <h2>${i ? "Compare activities" : "Comparar atividades"}</h2><ul>${related.map((a) => '<li><a href="' + activityPath(a[0], i) + '">' + a[3 + i] + icon("arrow-right") + "</a></li>").join("")}</ul><a href="${training[i]}">${i ? "All exercises" : "Todos os exercícios"}</a>
+ </article><script type="module" src="/exercise-table.js"></script>`;
+  return { title, description, markup };
+}
 function exerciseTable(i) {
   const title = i ? "Exercise energy estimates" : "Gasto por exercício";
   const description = i
@@ -144,17 +202,12 @@ function exerciseTable(i) {
   const rows = activities
     .map(
       ([code, met, slug, pt, en]) =>
-        `<tr data-met="${met}"><th scope="row">${i ? en : pt}<a href="https://pacompendium.com/${slug}/">${i ? "Source" : "Fonte"} · ${code}</a></th><td>${format(met, i)}</td><td>${format(met * 35, i)}</td></tr>`,
+        `<tr data-met="${met}"><th scope="row"><a class="activity-name" href="${activityPath(code, i)}">${i ? en : pt}</a><a href="https://pacompendium.com/${slug}/">${i ? "Source" : "Fonte"} · ${code}</a></th><td>${format(met, i)}</td><td>${format(met * 35, i)}</td></tr>`,
     )
     .join("");
   const markup = `<article class="guide"><h1>${title}</h1><p class="deck">${description}</p>
  <p>${i ? "For adults aged 20–59 outside pregnancy. These averages include resting energy. Your expenditure varies with movement, fitness and conditions." : "Para adultos de 20 a 59 anos fora da gestação. As médias incluem o gasto em repouso. O movimento, o condicionamento e o ambiente influenciam o resultado."}</p>
- <form hidden id="effort" class="effort">
- <label>${i ? "Weight" : "Peso"}<input inputmode="decimal" name="mass" required maxlength="9" value="70"></label>
- <label>${i ? "Unit" : "Unidade"}<select name="unit"><option>kg</option><option>lb</option></select></label>
- <label>${i ? "Minutes" : "Minutos"}<input required inputmode="numeric" name="minutes" maxlength="4" value="30"></label>
- <button>${i ? "Update" : "Atualizar"}</button></form>
- <p id="effort-status" role="status"></p>
+ ${effortForm(i)}
  <div id="activity-filter" hidden><label>${i ? "Filter by activity or reference code" : "Filtrar por atividade ou código da fonte"}<span class="search-field">${icon("search")}<input type="search" maxlength="64" aria-controls="activities"></span></label><p role="status"></p></div>
  <table id="activities" class="efforts"><caption>${i ? "Example for 70 kg and 30 minutes" : "Exemplo para 70 kg e 30 minutos"}</caption><thead><tr><th scope="col">${i ? "Activity" : "Atividade"}</th><th scope="col">MET</th><th scope="col">kcal</th></tr></thead><tbody>${rows}</tbody></table>
  <h2>${i ? "Reading this table" : "Como ler a tabela"}</h2>
@@ -166,6 +219,19 @@ function exerciseTable(i) {
 }
 export function renderGuides(render, foods) {
   for (const [i, locale] of tags.entries()) {
+    for (const activity of activities) {
+      const page = activityPage(i, activity);
+      render(
+        activityPath(activity[0], i),
+        null,
+        page.title,
+        page.description,
+        "WebPage",
+        null,
+        page.markup,
+        locale,
+      );
+    }
     const trainingPage = exerciseTable(i);
     render(
       training[i],

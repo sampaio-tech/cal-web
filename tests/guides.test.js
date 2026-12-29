@@ -48,7 +48,7 @@ test("missing, duplicate, wrong-market and raw ingredients stop rendering", () =
   assert.equal(unknown.values[0], 242.94582);
 });
 test("real editorial pairs and structured ingredients link to original records", () => {
-  assert.equal(guidePairs.length, 5);
+  assert.equal(guidePairs.length, 5 + activities.length);
   for (const pair of guidePairs) {
     const pt = html(pair.source),
       en = html(pair.path);
@@ -119,6 +119,25 @@ test("exercise references preserve individual Compendium values and static estim
     for (const [code, , slug] of activities) {
       assert.ok(page.includes("https://pacompendium.com/" + slug + "/"));
       assert.ok(page.includes("· " + code));
+    }
+  }
+});
+
+test("one linked bilingual exercise pair per source code", () => {
+  for (const [code, met, group, pt, en] of activities) {
+    const pair = guidePairs.find((x) => x.id === "activity-" + code);
+    for (const [root, path, name] of [
+      ["/exercicios/", pair.source, pt],
+      ["/en-us/exercises/", pair.path, en],
+    ]) {
+      assert.ok(html(root).includes('href="' + path + '"'));
+      const body = html(path);
+      assert.ok(
+        body.includes(name) &&
+          body.includes('data-met="' + met + '"') &&
+          body.includes("https://pacompendium.com/" + group + "/"),
+      );
+      assert.equal((body.match(/data-met=/g) ?? []).length, 1);
     }
   }
 });

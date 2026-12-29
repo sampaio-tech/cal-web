@@ -38,6 +38,25 @@ export const calculatorPages = Object.entries(collections).flatMap(
 function input(field) {
   const { name, options, type, min, max, step, initial, label, imperial } =
     field;
+  if (name === "units")
+    return (
+      '<fieldset class="units"><legend>' +
+      label +
+      "</legend><div>" +
+      options
+        .map(
+          ([value, text]) =>
+            '<label><input type="radio" name="units" value="' +
+            value +
+            '" ' +
+            (initial === value ? "checked" : "") +
+            ">" +
+            text +
+            "</label>",
+        )
+        .join("") +
+      "</div></fieldset>"
+    );
   const caption =
     "<span" +
     (imperial
@@ -101,10 +120,10 @@ export function calculatorContent(page) {
  <section class="panel">
  <h2>Dados para o cálculo</h2>
  <noscript>Ative o JavaScript para calcular. O método e as referências estão disponíveis abaixo.</noscript>
- <form autocomplete="off" method="post">
+ <form autocomplete="off" method="post"><div class="parameters">
  ${fields.map(input).join("")}
  <button disabled>Calcular <span aria-hidden="true">→</span></button>
- <output aria-live="polite" aria-atomic="true"></output>
+ </div><div class="estimate"><h3>Resultado</h3><p>Preencha os campos e selecione Calcular para ver a estimativa.</p><output aria-live="polite" aria-atomic="true"></output></div>
  </form>
  </section>
  <section class="method">

@@ -88,7 +88,7 @@ export async function reviewAdditional(page, origin, check) {
       assert.match(await result.innerText(), /Confirme com o laboratório/);
       assert.equal(await result.locator("strong").count(), 0);
     }
-    await page.locator("input").first().fill("");
+    await page.locator("input:not([type=radio])").first().fill("");
     assert.equal(await result.innerText(), "");
   }
 }

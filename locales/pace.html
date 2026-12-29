@@ -10,7 +10,7 @@
     <noscript
       >Ative o JavaScript para calcular ou consulte as fórmulas.</noscript
     >
-    <form autocomplete="off" method="post">
+    <form autocomplete="off" method="post"><div class="parameters">
       <label
         >Quero calcular<select name="target">
           <option value="pace">Ritmo médio</option>
@@ -48,11 +48,11 @@
         >Ritmo (mm:ss)<input name="pace" placeholder="05:00" disabled required
       /></label>
       <button disabled>Calcular <span>→</span></button>
-      <output
+      </div><div class="estimate"><h3>Resultado</h3><p>Preencha os campos e selecione Calcular para ver a estimativa.</p><output
         aria-live="polite"
         aria-atomic="true"
         data-error="Informe valores positivos. Use hh:mm:ss para o tempo e mm:ss para o ritmo. Os segundos vão de 00 a 59."
-      ></output>
+      ></output></div>
     </form>
   </section>
   <section>

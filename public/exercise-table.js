@@ -58,20 +58,22 @@ form.addEventListener("submit", (event) => {
 form.hidden = false;
 
 const filter = document.getElementById("activity-filter");
-const search = filter.querySelector("input");
-search.addEventListener("input", () => {
-  const query = normalize(search.value);
-  let count = 0;
-  for (const row of rows) {
-    row.hidden = !normalize(row.cells[0].textContent).includes(query);
-    if (!row.hidden) count++;
-  }
-  filter.querySelector("p").textContent = count
-    ? english
-      ? count + " of " + rows.length
-      : count + " de " + rows.length
-    : english
-      ? "No matches. Clear the filter to see all activities."
-      : "Nenhuma atividade encontrada. Limpe o filtro para ver todas.";
-});
-filter.hidden = false;
+if (filter) {
+  const search = filter.querySelector("input");
+  search.addEventListener("input", () => {
+    const query = normalize(search.value);
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = !normalize(row.cells[0].textContent).includes(query);
+      if (!row.hidden) count++;
+    }
+    filter.querySelector("p").textContent = count
+      ? english
+        ? count + " of " + rows.length
+        : count + " de " + rows.length
+      : english
+        ? "No matches. Clear the filter to see all activities."
+        : "Nenhuma atividade encontrada. Limpe o filtro para ver todas.";
+  });
+  filter.hidden = false;
+}

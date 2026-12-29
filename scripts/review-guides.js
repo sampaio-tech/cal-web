@@ -108,6 +108,24 @@ try {
         assert.ok(
           (await page.locator("#effort-status").innerText()).length > 0,
         );
+        await page
+          .locator('.efforts tr[data-met="3.8"] .activity-name')
+          .first()
+          .click();
+        assert.ok(
+          page
+            .url()
+            .endsWith(
+              en
+                ? "/en-us/exercises/moderate-walk/"
+                : "/exercicios/caminhada-moderada/",
+            ),
+        );
+        assert.equal(await row.innerText(), "133");
+        await mass.fill("100");
+        await minutes.press("Enter");
+        assert.equal(await row.innerText(), "190");
+        await inspect("detail");
         assert.deepEqual(errors, []);
         await page.close();
       }

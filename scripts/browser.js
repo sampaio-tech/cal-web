@@ -72,7 +72,7 @@ try {
       assert.equal(await result.innerText(), "");
       await page.getByRole("button").click();
       assert.match(await result.innerText(), /Antes dos 20/);
-      await page.getByLabel("Unidades").selectOption("imperial");
+      await page.locator("[name=units][value=imperial]").check();
       assert.equal(await page.getByLabel("Peso").inputValue(), "");
       await page.getByLabel("Idade em anos completos").fill("20");
       await page.getByLabel("Peso").fill("150");

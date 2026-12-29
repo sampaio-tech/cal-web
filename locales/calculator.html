@@ -5,18 +5,15 @@
   <section class="panel">
     <h2>Suas medidas</h2>
     <noscript>Ative o JavaScript para calcular ou use a fórmula abaixo.</noscript>
-    <form autocomplete="off" method="post">
-      <label>Unidades<select name="units">
-        <option value="metric">Quilos e centímetros</option>
-        <option value="imperial">Libras e polegadas</option>
-      </select></label>
+    <form autocomplete="off" method="post"><div class="parameters">
+      <fieldset class="units"><legend>Unidades</legend><div><label><input type="radio" name="units" value="metric" checked>kg / cm</label><label><input type="radio" name="units" value="imperial">lb / pol</label></div></fieldset>
       <label>Idade em anos completos<input name="age" inputmode="numeric" pattern="[0-9]+" required></label>
       <label><span id="weight" data-metric="Peso (kg)" data-imperial="Peso (lb)">Peso (kg)</span>
         <input name="weight" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" required></label>
       <label><span id="height" data-metric="Altura (cm)" data-imperial="Altura (pol)">Altura (cm)</span>
         <input name="height" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" required></label>
       <button disabled>Calcular IMC <span>→</span></button>
-      <output aria-live="polite" aria-atomic="true"></output>
+      </div><div class="estimate"><h3>Resultado</h3><p>Preencha os campos e selecione Calcular para ver a estimativa.</p><output aria-live="polite" aria-atomic="true"></output></div>
     </form>
     <div hidden id="messages" data-index="IMC" data-prime="IMC Prime" data-ponderal="Índice ponderal" data-position="Faixa {position} de {count} na tabela." data-age="Informe a idade em anos completos."
       data-invalid="Confira o peso e a altura. Use valores positivos nas unidades selecionadas."

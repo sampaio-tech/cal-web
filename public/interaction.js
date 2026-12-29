@@ -9,7 +9,8 @@ const locale = document.documentElement.lang;
 const format = (value) => decimal(value, locale);
 const number = (field) => parseDecimal(form.elements[field].value, locale);
 form.addEventListener("input", () => output.replaceChildren());
-form.elements.units.addEventListener("change", () => {
+form.addEventListener("change", (event) => {
+  if (event.target.name !== "units") return;
   const metric = form.elements.units.value === "metric";
   for (const field of ["weight", "height"]) {
     form.elements[field].value = "";

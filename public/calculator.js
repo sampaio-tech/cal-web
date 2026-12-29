@@ -32,6 +32,17 @@ function display(result) {
     .join(" ");
   output.append(heading);
   const rows = result.rows ?? [];
+  if (id === "macro") {
+    const distribution = document.createElement("span");
+    distribution.className = "distribution";
+    distribution.setAttribute("aria-hidden", "true");
+    for (const row of rows) {
+      const bar = document.createElement("span");
+      bar.style.flexGrow = row.percentage;
+      distribution.append(bar);
+    }
+    output.append(distribution);
+  }
   const numeric = rows.every(
     (row) =>
       Number.isFinite(row.value) && row.value >= 0 && row.unit === rows[0].unit,
@@ -53,7 +64,13 @@ function display(result) {
       .filter((part) => part !== undefined)
       .join(" ");
     line.append(label, value);
-    if (rows.length > 1 && maximum > 0) {
+    if (id === "macro") line.classList.add("nutrient");
+    if (
+      rows.length > 1 &&
+      maximum > 0 &&
+      id !== "macro" &&
+      !line.classList.contains("milestone")
+    ) {
       const track = document.createElement("span");
       track.className = "track";
       track.setAttribute("aria-hidden", "true");
@@ -92,6 +109,7 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   const values = {};
   for (const field of fields) {
+    if (field.type === "radio" && !field.checked) continue;
     const { min, max, step, number } = field.dataset;
     const value = number ? Number(field.value.replace(",", ".")) : field.value;
     if (

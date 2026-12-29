@@ -1149,3 +1149,193 @@ main input:is([aria-invalid="true"], :user-invalid):focus-visible {
     align-self: center;
   }
 }
+
+.guide .efforts a.activity-name {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+  min-height: 44px;
+}
+.guide .efforts a.activity-name:hover {
+  text-decoration: underline;
+}
+.activity nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.activity nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.activity h1 {
+  max-width: 30ch;
+}
+.activity .efforts td:last-child {
+  font-size: 24px;
+}
+.activity li a {
+  gap: 16px;
+  align-items: center;
+  min-height: 48px;
+}
+.columns:has(.estimate) {
+  display: block;
+}
+.columns:has(.estimate) > section + section {
+  margin: 48px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  max-width: 76ch;
+}
+.panel form:has(.estimate) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+  margin-top: 24px;
+}
+.parameters > :first-child {
+  margin-top: 0;
+}
+.parameters label {
+  font-size: 16px;
+  line-height: 24px;
+}
+.parameters .units {
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.parameters .units:first-child {
+  margin-top: 0;
+}
+.units legend {
+  padding: 0;
+  font-weight: 600;
+}
+.units div {
+  margin-top: 8px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--wash);
+}
+.units label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 48px;
+  text-align: center;
+  margin: 0;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.units input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+.units label:hover {
+  background: var(--accent);
+}
+.units label:has(:checked) {
+  background: var(--ink);
+  color: white;
+}
+.units label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.estimate {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--wash);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+  scroll-margin: 24px;
+}
+.estimate h3 {
+  font-size: 18px;
+  line-height: 24px;
+  margin: 0 0 16px;
+}
+.estimate p {
+  margin: 0;
+}
+.estimate:has(output:not(:empty)) p {
+  display: none;
+}
+.estimate output:not(:empty) {
+  background: none;
+  margin: 0;
+  padding: 0;
+  line-height: 1.55;
+}
+.estimate output:not(:empty):not(:has(strong)) {
+  color: #952222;
+}
+.estimate output strong {
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.25;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+.distribution {
+  display: flex;
+  gap: 3px;
+  height: 20px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.distribution span,
+.nutrient:before {
+  background: #141414;
+}
+.distribution span:nth-child(2),
+.nutrient:nth-of-type(3):before {
+  background: #606060;
+}
+.distribution span:last-child,
+.nutrient:nth-of-type(4):before {
+  background: #999;
+}
+.nutrient:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 6px;
+}
+.nutrient span {
+  flex: 1;
+}
+@media (max-width: 760px) {
+  .panel form:has(.estimate) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .columns:has(.estimate) > section + section {
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+}
+@media (forced-colors: active) {
+  .units label:has(:checked) {
+    border: 2px solid Highlight;
+  }
+}
