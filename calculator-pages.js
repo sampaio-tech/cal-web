@@ -1,8 +1,12 @@
+import { fitnessPages } from "./locales/fitness.js";
 import { nutritionPages } from "./locales/nutrition.js";
-export const calculatorPages = [...nutritionPages].map((page) => ({
-  ...page,
-  path: "/calculadoras/" + page.slug + "/",
-}));
+export const calculatorPages = [...nutritionPages, ...fitnessPages].map(
+  (page) => ({
+    ...page,
+    family: fitnessPages.includes(page) ? "fitness" : "nutrition",
+    path: "/calculadoras/" + page.slug + "/",
+  }),
+);
 
 function input(field) {
   const { name, options, type, min, max, step, initial, label, imperial } =
@@ -83,6 +87,6 @@ export function calculatorContent(page) {
  <h3>Fontes</h3>
  ${sources.map(([text, url]) => '<a href="' + url + '">' + text + "</a>").join("")}
  </section></div>
- <script id="definition" type="application/json">${JSON.stringify({ id, labels, errors }).replaceAll("<", "\\u003c")}</script>
+ <script id="definition" type="application/json">${JSON.stringify({ id, labels, errors, family: page.family }).replaceAll("<", "\\u003c")}</script>
  <script type="module" src="/calculator.js"></script>`;
 }

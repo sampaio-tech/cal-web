@@ -14,3 +14,11 @@ The public/calculator.js adapter passes a page id and parsed values into a pure 
 - These seven tools deliberately share the 19+ adult scope and exclude pregnancy and lactation. Age up to 120, weight 20–500 kg, height 100–250 cm and energy input 1–99,999 kcal are application input guards, not evidence of accuracy at extremes or clinical recommendations. International pounds multiply by 0.45359237 and inches by 2.54 per [NIST](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors). Percentages and activity accept hundredths. Presentation rounds after calculation.
 
 Verify with npm test and npm run review. Include independent expected values, both unit systems, unsupported populations, exact boundaries, invalid percentage totals, visible labels, keyboard submission, stale output clearing and multiple viewport widths. Headless review does not establish clinical suitability or screen reader behavior.
+
+## Body composition and training
+
+The seven fitness pages use adults aged at least 20 outside pregnancy. Supported inputs are engineering guards. Use the cited study populations when interpreting the estimates. Weight references use the exact inverse of BMI, with a user-selected point inside the CDC interval. The upper endpoint is excluded even if display rounding hides the difference. The site avoids treating a reference weight as a universal prescription.
+
+Deurenberg et al. (1991, PMID 2043597) provide the adult regression for body fat. Fat-free mass is the residual, not measured muscle. Extrapolation beyond the observed age and index envelope is blocked. For activity, the 2024 adult Compendium provides the standard MET convention. The user supplies an intensity. The gross total includes resting expenditure. Brzycki estimates are restricted to one through ten repetitions with the decimal coefficients printed by the Royal College of Physicians. Tanaka et al. (PMID 11153730) supply predicted maximal rate. AHA percentages use this unrounded estimate, so the illustrative boundaries differ from tables using 220 minus age.
+
+Each result exposes a numeric text equivalent to the relative bars. Values do not leave browser memory. Exercise and anthropometric pages link their source material in the generated static HTML.

@@ -1,5 +1,10 @@
+import { calculateFitness } from "./fitness.js";
 import { calculateNutrition } from "./nutrition.js";
-const { id, labels, errors } = JSON.parse(
+const calculators = {
+  nutrition: calculateNutrition,
+  fitness: calculateFitness,
+};
+const { id, labels, errors, family } = JSON.parse(
   document.querySelector("#definition").textContent,
 );
 const form = document.querySelector("form");
@@ -91,7 +96,7 @@ form.addEventListener("submit", (event) => {
     }
     values[field.name] = value;
   }
-  display(calculateNutrition(id, values));
+  display(calculators[family](id, values));
   output.scrollIntoView({ block: "nearest" });
 });
 form.querySelector("button").disabled = false;

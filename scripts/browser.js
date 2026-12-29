@@ -1,3 +1,4 @@
+import { reviewAdditional } from "./additional.js";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -121,6 +122,7 @@ try {
         await page.getByRole("button").click();
         assert.match(await result.innerText(), /gestação/);
       }
+      await reviewAdditional(page, origin, check);
       await page.close();
       console.log("Passed", width);
     }
