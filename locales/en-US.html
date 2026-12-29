@@ -1,0 +1,48 @@
+<a href="/en-us/#tools">← All tools</a>
+<h1>BMI calculator</h1>
+<p>For adults aged 20 and over. Your measurements stay in this browser.</p>
+<div class="columns">
+  <section class="panel">
+    <h2>Your measurements</h2>
+    <noscript>Enable JavaScript to calculate, or use the formula below.</noscript>
+    <form autocomplete="off" method="post">
+      <label>Units<select name="units">
+        <option value="metric">Kilograms and centimeters</option>
+        <option value="imperial">Pounds and inches</option>
+      </select></label>
+      <label>Age in completed years<input name="age" inputmode="numeric" pattern="[0-9]+" required></label>
+      <label><span id="weight" data-metric="Weight (kg)" data-imperial="Weight (lb)">Weight (kg)</span>
+        <input name="weight" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" required></label>
+      <label><span id="height" data-metric="Height (cm)" data-imperial="Height (in)">Height (cm)</span>
+        <input name="height" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" required></label>
+      <button disabled>Calculate BMI <span aria-hidden="true">→</span></button>
+      <output aria-live="polite" aria-atomic="true"></output>
+    </form>
+    <div hidden id="messages" data-age="Enter your age in completed years."
+      data-index="BMI" data-prime="BMI Prime" data-ponderal="Ponderal index"
+      data-position="Category {position} of {count} in the table."
+      data-invalid="Check your weight and height. Enter positive values in the selected units."
+      data-percentile="The adult table does not apply below age 20. For ages 2 through 19, see the age and sex reference below."
+      data-range="For this height the approximate healthy weight range starts at {lower} and excludes the upper limit of {upper}. This is not a personal goal."></div>
+  </section>
+  <section>
+    <h2>Understanding the result</h2>
+    <table><thead><tr><th>Category</th><th>BMI (kg/m²)</th></tr></thead>
+    <tbody><tr><th scope="row">Underweight</th><td>Below 18.5</td></tr>
+    <tr><th scope="row">Healthy weight</th><td>18.5 to below 25</td></tr>
+    <tr><th scope="row">Overweight</th><td>25 to below 30</td></tr>
+    <tr><th scope="row">Class 1 obesity</th><td>30 to below 35</td></tr>
+    <tr><th scope="row">Class 2 obesity</th><td>35 to below 40</td></tr>
+    <tr><th scope="row">Class 3 obesity</th><td>40 or above</td></tr></tbody></table>
+    <p>Divide your weight in kilograms by the square of your height in meters. We use the unrounded value to find the category.</p>
+    <p>BMI is a screening estimate. It cannot distinguish muscle from fat or assess pregnancy weight gain. Talk with a health professional about your circumstances.</p>
+    <p>For children and teens aged 2 through 19, interpretation requires percentiles by age and sex.</p>
+    <p>CDC references</p>
+    <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html">Adult categories</a> ·
+    <a href="https://www.cdc.gov/bmi/child-teen-calculator/index.html">Percentiles for ages 2–19</a>
+    <h3>Related measures</h3>
+    <p><a href="https://pubmed.ncbi.nlm.nih.gov/16768059/">BMI Prime</a> divides BMI by 25. A value of 1 marks the upper boundary of the healthy weight range.</p>
+    <p>The <a href="https://pubmed.ncbi.nlm.nih.gov/8856393/">ponderal index</a> divides weight in kilograms by the cube of height in meters. The cited study describes the formula. We do not assign a clinical category to this value.</p>
+  </section>
+</div>
+<script type="module" src="/interaction.js"></script>

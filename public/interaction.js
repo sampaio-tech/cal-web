@@ -1,13 +1,13 @@
+import { decimal, parseDecimal } from "./locale.js";
 import { calculate } from "./body-mass.js";
 
 const form = document.querySelector("form");
 const output = document.querySelector("output");
 const messages = document.querySelector("#messages").dataset;
 const categories = document.querySelectorAll("tbody th");
-const format = (value) =>
-  value.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
-const number = (field) => Number(form.elements[field].value.replace(",", "."));
-
+const locale = document.documentElement.lang;
+const format = (value) => decimal(value, locale);
+const number = (field) => parseDecimal(form.elements[field].value, locale);
 form.addEventListener("input", () => output.replaceChildren());
 form.elements.units.addEventListener("change", () => {
   const metric = form.elements.units.value === "metric";
@@ -32,18 +32,23 @@ form.addEventListener("submit", (event) => {
   }
   const heading = document.createElement("strong");
   heading.textContent =
-    "IMC " +
+    messages.index +
+    " " +
     format(result.index) +
     " · " +
     categories[result.category].textContent;
   output.replaceChildren(
     heading,
     messages.range
-      .replace("{lower}", format(result.lower))
-      .replace("{upper}", format(result.upper)) +
-      " IMC Prime " +
+      .replace("{lower}", decimal(result.lower, locale, "kilogram"))
+      .replace("{upper}", decimal(result.upper, locale, "kilogram")) +
+      " " +
+      messages.prime +
+      " " +
       format(result.prime) +
-      " · Índice ponderal " +
+      " · " +
+      messages.ponderal +
+      " " +
       format(result.ponderal) +
       " kg/m³",
   );
@@ -57,11 +62,9 @@ form.addEventListener("submit", (event) => {
   });
   heading.after(
     scale,
-    "Faixa " +
-      (result.category + 1) +
-      " de " +
-      categories.length +
-      " na tabela. ",
+    messages.position
+      .replace("{position}", format(result.category + 1))
+      .replace("{count}", format(categories.length)) + " ",
   );
   output.scrollIntoView({ block: "nearest" });
 });

@@ -32,7 +32,7 @@ test("only implemented public tools have indexable documents", () => {
   for (const path of ["/", ...catalog.tools.map((tool) => tool.path)]) {
     const page = read(path + "index.html");
     const canonical = page.match(/rel="canonical" href="([^"]+)"/)[1];
-    assert.ok(read("/sitemap.xml").includes("<loc>" + canonical + "</loc>"));
+    assert.ok(read("/sitemap-pt-BR.xml").includes("<loc>" + canonical + "</loc>"));
     assert.equal(new URL(canonical).pathname, path);
     assert.equal(
       JSON.parse(page.match(/json">(.+?)<\/script>/)[1]).url,

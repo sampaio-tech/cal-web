@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
@@ -9,13 +10,17 @@ import { reviewDigest, approvedFoods } from "../publication.js";
 const allowed = {
   id: "open-fixture",
   name: "Open specimen",
-  source: "Example laboratory",
+  source: "TACO",
+  market: "BR",
+  locale: "pt-BR",
+  license: "TACO-4-attribution",
+  originalName: "Open specimen",
   sourceId: "sample-001",
-  edition: "test-v1",
-  terms: "https://example.org/terms",
+  edition: "4",
+  terms: "https://nepa.unicamp.br/publicacoes/",
   measurementBasis: "100 g",
   preparation: "raw",
-  attribution: "Open author",
+  attribution: "Open author NEPA/UNICAMP",
   permission: "public-redistribution",
   internalMemo: "secret-memo",
 };
@@ -24,7 +29,8 @@ const restricted = {
   id: "partner-fixture",
   sourceId: "partner-code",
   name: "Partner specimen",
-  attribution: "Partner author",
+  originalName: "Partner specimen",
+  attribution: "Partner author NEPA/UNICAMP",
   permission: "partner-only",
 };
 const review = (record) => ({
@@ -90,12 +96,15 @@ test("only cleared data reaches HTML, metadata, sitemap, search and CDN", (conte
   assert.throws(() => build(directory), /clean destination/);
   const html = read("alimentos/open-fixture/index.html");
   assert.match(html, /<h1>Open specimen<\/h1>/);
-  assert.match(html, /<meta name="description" content="Open author"/);
+  assert.match(
+    html,
+    /<meta name="description" content="Open author NEPA\/UNICAMP"/,
+  );
   assert.equal(
     JSON.parse(html.match(/json">(.+?)<\/script>/)[1]).name,
     allowed.name,
   );
-  assert.match(read("sitemap.xml"), /alimentos\/open-fixture\//);
+  assert.match(read("sitemap-pt-BR.xml"), /alimentos\/open-fixture\//);
   const manifest = JSON.parse(read("catalog/manifest.json"));
   for (const file of ["search.json", manifest.path]) {
     assert.deepEqual(
@@ -113,6 +122,60 @@ test("only cleared data reaches HTML, metadata, sitemap, search and CDN", (conte
       assert.doesNotMatch(
         readFileSync(path, "utf8"),
         /partner-fixture|Partner specimen|Partner author|partner-code|secret-memo|review-test-only/,
+      );
+  }
+});
+
+test("market licenses, original names and immutable shards are enforced", (context) => {
+  const directory = mkdtempSync(join(tmpdir(), "cal-web-market-"));
+  context.after(() => rmSync(directory, { recursive: true, force: true }));
+  const american = {
+    ...allowed,
+    id: "us-example",
+    market: "US",
+    edition: "fixture-1",
+    source: "USDA FoodData Central",
+    license: "CC0-1.0",
+    locale: "en-US",
+    terms: "https://fdc.nal.usda.gov/",
+    attribution: "USDA FoodData Central",
+  };
+  const blocked = [
+    { market: "IL" },
+    { market: "SA" },
+    { license: "pending" },
+    { name: "transformed" },
+    { locale: "en-US" },
+    { edition: "5" },
+  ].map((update, index) => ({ ...allowed, id: "blocked-" + index, ...update }));
+  const items = [...blocked, allowed, american];
+  build(directory, items, items.map(review));
+  const read = (path) => readFileSync(join(directory, path), "utf8");
+  const payload = JSON.parse(
+    read(JSON.parse(read("catalog/manifest.json")).path),
+  );
+  assert.deepEqual(
+    payload.shards.map((shard) => shard.market),
+    ["BR", "US"],
+  );
+  for (const shard of payload.shards) {
+    const data = read(shard.path);
+    assert.equal(JSON.parse(data).records.length, 1);
+    assert.equal(
+      createHash("sha256").update(data).digest("hex"),
+      shard.version,
+    );
+  }
+  assert.match(read("sitemap-en-US.xml"), /us-example/);
+  assert.doesNotMatch(read("sitemap-pt-BR.xml"), /us-example/);
+  for (const file of readdirSync(directory, {
+    recursive: true,
+    withFileTypes: true,
+  })) {
+    if (file.isFile())
+      assert.doesNotMatch(
+        readFileSync(join(file.parentPath, file.name), "utf8"),
+        /blocked-|transformed/,
       );
   }
 });

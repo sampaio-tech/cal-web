@@ -1,6 +1,40 @@
 import { createHash } from "node:crypto";
 
+const profiles = {
+  BR: {
+    source: "TACO",
+    locale: "pt-BR",
+    license: "TACO-4-attribution",
+    edition: "4",
+    host: "nepa.unicamp.br",
+    credit: "NEPA/UNICAMP",
+  },
+  US: {
+    source: "USDA FoodData Central",
+    locale: "en-US",
+    license: "CC0-1.0",
+    host: "fdc.nal.usda.gov",
+    credit: "FoodData Central",
+  },
+};
+function verifiedProfile(record) {
+  if (!Object.hasOwn(profiles, record.market)) return false;
+  const profile = profiles[record.market];
+  return (
+    record.source === profile.source &&
+    record.locale === profile.locale &&
+    record.license === profile.license &&
+    (!profile.edition || record.edition === profile.edition) &&
+    new URL(record.terms).hostname === profile.host &&
+    record.attribution.includes(profile.credit) &&
+    record.name === record.originalName
+  );
+}
 const fields = [
+  "market",
+  "locale",
+  "license",
+  "originalName",
   "id",
   "name",
   "source",
@@ -65,12 +99,16 @@ export function approvedFoods(records, reviews) {
         /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(record.id) &&
         record.id.length <= 96 &&
         validTerms(record.terms) &&
+        verifiedProfile(record) &&
         record.measurementBasis === "100 g" &&
         permitted.has(reviewDigest(record)),
     )
     .map((record) => ({
       ...Object.fromEntries(fields.map((field) => [field, record[field]])),
-      path: "/alimentos/" + record.id + "/",
+      path:
+        (record.locale === "en-US" ? "/en-us/foods/" : "/alimentos/") +
+        record.id +
+        "/",
     }))
     .sort((left, right) => (left.id < right.id ? -1 : 1));
 }

@@ -2,6 +2,8 @@
 
 The Brazilian Portuguese directory links to 27 interactive pages in three groups. See [methods and boundaries](docs/calculators.md) for supported populations, units and sources. The blood alcohol tool converts a measured whole-blood result only. Body proportions use measurements. BMI classification starts at age 20.
 
+The [language and market guide](docs/languages.md) covers the English home and BMI calculator, source-language catalog rules and editorial review.
+
 ## Run and review
 
 Use Node 22 or newer. Production HTML, styles, JSON and browser modules have no third-party runtime dependencies.
@@ -23,10 +25,10 @@ For a release, set SITE_ORIGIN to the verified HTTPS origin without a trailing s
 
 The adult tool suppresses results below 20 and refers ages 2–19 to the [CDC percentile calculator](https://www.cdc.gov/bmi/child-teen-calculator/index.html). In-site pediatric curves remain pending evidence and dedicated tests. [BMI Prime](https://pubmed.ncbi.nlm.nih.gov/16768059/) is BMI divided by the reference limit of 25. [Ponderal index](https://pubmed.ncbi.nlm.nih.gov/8856393/) uses kg/m³. We cite this study for the formula only and make no clinical inference from it.
 
-The running tool solves for mean pace, elapsed time or distance assuming constant speed. Use hours:minutes:seconds for elapsed time and minutes:seconds for pace. One international mile equals 1.609344 km. Times round to seconds. Distances support meters, kilometers and miles. Durations and pace below half a second are unsupported. There is no training prescription. Calculations require JavaScript. The formula, table, limitations, references and navigation remain available without it. Inputs stay in memory. Form submission is blocked by content security policy.
+The running tool solves for mean pace, elapsed time or distance assuming constant speed. Use hours:minutes:seconds for elapsed time and minutes:seconds for pace. One international mile equals 1.609344 km. Times round to seconds. Distances support meters, kilometers and miles. Durations and pace below half a second are unsupported. There is no training prescription. Calculations require JavaScript. The formula, table, limitations, references and navigation remain available without it. Measurement inputs stay in memory. Optional market selections use local storage. Form submission is blocked by content security policy.
 
 ## Design and change control
 
-The visual direction uses system fonts, ink on neutral surfaces, a lime focus area, a contrasting blue focus outline and an original inline scale illustration. Source is locales/home.html, viewBox 320 × 300, revision 1, first-party artwork with distribution rights retained by the project. No external asset downloads or third-party marks. Responsive columns collapse at 760 CSS pixels. The form clears stale output, resets measurements on unit changes and announces results without animation. Preserve labeled controls, keyboard paths and visible focus. Review long text, zoom and real mobile keyboards before release.
+The visual direction uses system fonts, ink on neutral surfaces, a lime focus area, a contrasting blue focus outline and an original inline scale illustration. Source is locales/scale.svg, viewBox 320 × 300, revision 1, first-party artwork with distribution rights retained by the project. No external asset downloads or third-party marks. Responsive columns collapse at 760 CSS pixels. The form clears stale output, resets measurements on unit changes and announces results without animation. Preserve labeled controls, keyboard paths and visible focus. Review long text, zoom and real mobile keyboards before release.
 
 Each new tool needs primary references, population limits, unit and boundary tests, static explanatory text and a reviewed interactive path. Preserve stable URLs. Articles, public nutrition and exercise search, recipe pages and app store links depend on verified data and destinations.

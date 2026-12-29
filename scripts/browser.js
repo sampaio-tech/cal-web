@@ -1,3 +1,4 @@
+import { reviewLanguages } from "./languages.js";
 import { reviewAdditional } from "./additional.js";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
@@ -15,6 +16,7 @@ const server = spawn("python3", [
   "--directory",
   "dist",
 ]);
+server.stderr.resume();
 try {
   const [message] = await once(server.stdout, "data");
   const origin =
@@ -38,6 +40,12 @@ try {
           fullPage: true,
         });
       };
+      if (process.argv.includes("--languages")) {
+        await reviewLanguages(page, origin, check);
+        await page.close();
+        console.log("Languages passed", width);
+        continue;
+      }
       await page.goto(origin);
       assert.equal(await page.locator("li").count(), 27);
       await check("home");
@@ -102,7 +110,9 @@ try {
       ]) {
         await page.goto(origin);
         await page.getByRole("link", { name: title, exact: true }).click();
-        for (const input of await page.locator("input,select").all()) {
+        for (const input of await page
+          .locator("form input,form select")
+          .all()) {
           const name = await input.getAttribute("name");
           if (name === "units") continue;
           if (await input.evaluate((element) => element.tagName === "SELECT"))
@@ -125,6 +135,7 @@ try {
         assert.match(await result.innerText(), /gestação/);
       }
       await reviewAdditional(page, origin, check);
+      await reviewLanguages(page, origin, check);
       await page.close();
       console.log("Passed", width);
     }
@@ -132,6 +143,10 @@ try {
     await staticPage.goto(origin + "/calculadoras/imc/");
     assert.equal(await staticPage.locator("tbody tr").count(), 6);
     assert.ok(await staticPage.locator("button").isDisabled());
+    await staticPage.goto(origin + "/en-us/calculators/bmi/");
+    assert.equal(await staticPage.locator("tbody tr").count(), 6);
+    assert.ok(await staticPage.locator("button").isDisabled());
+    console.log("Static English and Portuguese tables passed");
   } finally {
     await browser.close();
   }

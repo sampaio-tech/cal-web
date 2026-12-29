@@ -1,3 +1,6 @@
+import { exportShards } from "./shards.js";
+import { navigation, translations } from "./locales/international.js";
+import { direction } from "./public/locale.js";
 import { calculatorPages, calculatorContent } from "./calculator-pages.js";
 import {
   existsSync,
@@ -23,6 +26,7 @@ function escape(value) {
 export function build(destination, records = [], reviews = []) {
   if (
     existsSync(destination + "/alimentos") ||
+    existsSync(destination + "/en-us/foods") ||
     (records.length &&
       existsSync(destination) &&
       readdirSync(destination).length)
@@ -84,11 +88,26 @@ export function build(destination, records = [], reviews = []) {
         `<tr><th scope="row">${label}</th><td>${range}</td></tr>`,
     )
     .join("");
-  function render(route, template, title, description, type, food, markup) {
+  const coverage = new Map();
+  function render(
+    route,
+    template,
+    title,
+    description,
+    type,
+    food,
+    markup,
+    locale = "pt-BR",
+  ) {
+    if (!coverage.has(locale)) coverage.set(locale, []);
+    coverage.get(locale).push(route);
+    const { metadata, settings, copy } = navigation(route, locale, origin);
+
     const url = origin + route;
     const content =
       markup ??
       readFileSync("locales/" + template + ".html", "utf8")
+        .replace("{{scale}}", readFileSync("locales/scale.svg", "utf8"))
         .replace("{{groups}}", directory)
         .replace("{{categories}}", rows)
         .replace(/{{(\w+)}}/g, (_, field) => escape(food[field]));
@@ -98,13 +117,13 @@ export function build(destination, records = [], reviews = []) {
       name: title,
       description,
       url,
-      inLanguage: "pt-BR",
+      inLanguage: locale,
     };
     mkdirSync(destination + route, { recursive: true });
     write(
       route.slice(1) + "index.html",
       `<!doctype html>
-<html lang="pt-BR">
+<html lang="${locale}" dir="${direction(locale)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -113,13 +132,15 @@ export function build(destination, records = [], reviews = []) {
 <meta name="description" content="${escape(description)}">
 ${preview ? '<meta name="robots" content="noindex">' : ""}
 <link rel="canonical" href="${url}">
+${metadata}
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 </head>
 <body>
-<header><a href="/">MacroSecret</a><a href="/#ferramentas">Calculadoras</a></header>
+<header><a href="${copy.root}">MacroSecret</a><a href="${copy.directory}">${copy.tools}</a></header>
+${settings}
 <main>${content}</main>
-<footer>MacroSecret <a href="/">Início ↑</a></footer>
+<footer>MacroSecret <a href="${copy.root}">${copy.home} ↑</a></footer>
 </body></html>`,
     );
   }
@@ -156,15 +177,37 @@ ${preview ? '<meta name="robots" content="noindex">' : ""}
       calculatorContent(page),
     );
   }
+  for (const item of translations)
+    render(
+      item.path,
+      item.template,
+      item.title,
+      item.description,
+      item.type,
+      null,
+      null,
+      "en-US",
+    );
   for (const food of foods) {
     routes.push(food.path);
-    render(food.path, "food", food.name, food.attribution, "WebPage", food);
+    render(
+      food.path,
+      food.locale === "en-US" ? "food-en-US" : "food",
+      food.name,
+      food.attribution,
+      "WebPage",
+      food,
+      null,
+      food.locale,
+    );
   }
   write(
     "search.json",
     JSON.stringify({
       schemaVersion: 1,
-      foods: foods.map(({ name, path, attribution }) => ({
+      foods: foods.map(({ name, path, attribution, market, locale }) => ({
+        market,
+        locale,
         name,
         path,
         attribution,
@@ -179,21 +222,48 @@ ${preview ? '<meta name="robots" content="noindex">' : ""}
         : "Allow: /\nSitemap: " + origin + "/sitemap.xml") +
       "\n",
   );
+  const maps = [];
+  for (const [locale, paths] of coverage) {
+    const filename = "sitemap-" + locale + ".xml";
+    maps.push(filename);
+    write(
+      filename,
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+        paths
+          .sort()
+          .map((path) => "<url><loc>" + origin + path + "</loc></url>")
+          .join("") +
+        "</urlset>",
+    );
+  }
   write(
     "sitemap.xml",
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-      routes
-        .map((route) => "<url><loc>" + origin + route + "</loc></url>")
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      maps
+        .sort()
+        .map(
+          (name) => "<sitemap><loc>" + origin + "/" + name + "</loc></sitemap>",
+        )
         .join("") +
-      "</urlset>",
+      "</sitemapindex>",
   );
+  mkdirSync(destination + "/catalog/objects", { recursive: true });
+  const shards = exportShards(foods, write);
   const catalog = JSON.stringify({
+    shards,
     schemaVersion: 1,
     foods,
     tools,
+    translations: translations
+      .filter((item) => item.id !== "home")
+      .map(({ id, path, title }) => ({
+        id,
+        path,
+        locale: "en-US",
+        name: title,
+      })),
   });
   const version = createHash("sha256").update(catalog).digest("hex");
-  mkdirSync(destination + "/catalog/objects", { recursive: true });
   write("catalog/objects/" + version + ".json", catalog);
   write(
     "catalog/manifest.json",

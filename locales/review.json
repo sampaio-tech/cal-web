@@ -1,0 +1,18 @@
+[
+  {
+    "id": "home",
+    "source": "pt-BR",
+    "target": "en-US",
+    "sourceDigest": "38e09967aee88bfbb645471a5b30823a1b8e2be475441f4f4184b6a71fd6a7a5",
+    "targetDigest": "f9c679a41c13e330efc96a1632da630d8ad60a2395c1b3af4fd5e6d987303835",
+    "humanReview": "pending"
+  },
+  {
+    "id": "adult-bmi",
+    "source": "pt-BR",
+    "target": "en-US",
+    "sourceDigest": "7b45df5c77ee86a39b9ec7cf6d4297b58d4f20fccf9f0b6251fb1708f68d0f2b",
+    "targetDigest": "8997b38e53142158de8ef809576088dd18a075db98efe854abf7ce2733509fdc",
+    "humanReview": "pending"
+  }
+]
