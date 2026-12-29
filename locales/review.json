@@ -19,40 +19,40 @@
     "id": "guide-recipes",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "4450c950b95a3ccf5efb04b810b2860cc6d6a445da84cba52156ce55ac7a17d4",
-    "targetDigest": "2cd3fe09a3559c1c51efa95f567c11bed47db59a0172b78f1c20692bedb4fbb0",
+    "sourceDigest": "5a53db98b3db6dc91e1250d97fdcdb463a1a282013b2c13028b5c706ec1fb0c0",
+    "targetDigest": "94254fddb6099017468897c0d437784f0261aa6944f707f6900cc254995194cb",
     "humanReview": "pending"
   },
   {
     "id": "guide-exercises",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "b5d711a8aeb788d54edba59d139917bb045cff362412af10df9a762aa3d63f52",
-    "targetDigest": "5e5ba50bbff00999beee7d9881d0e3b8b5549200b5ec15179d35728f87b8de9c",
+    "sourceDigest": "d6920e1cf16f3e0e3d55cac381a472d26651f2068504bcbe646a230ba55bd0bd",
+    "targetDigest": "c530d9664b1fc59dfb70dc37c64355d70e239414c8f5e5b9c7e092b94696e54b",
     "humanReview": "pending"
   },
   {
     "id": "guide-rice",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "05b6efc30fd5c805ff588563e2ddf3411b8ef628d3a1220171ef2595f19ac7a1",
-    "targetDigest": "add7a28bbe4d13bde2d4b74a1cbcd0de38ddaedea5c7435e4816dcf2ac90fbdf",
+    "sourceDigest": "9d9e63d1fdf7b38275aed2982ac07a5a5f159dac03cf1de5af2d447c9c1a603f",
+    "targetDigest": "451371c893f0f5bc066d790923da695e4dfdefba73450fa987bfb8f6df9dce94",
     "humanReview": "pending"
   },
   {
     "id": "guide-papaya",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "0feb79f8a8ba1f4a744d8e132f15710b7ae88664f0afe8ad4c51a52c11ce3483",
-    "targetDigest": "bef92290b17d12715d5aa1232b4613818ee616b51159776eab7c0b6bcee44018",
+    "sourceDigest": "e23cbcc21d9564147dd3a97261e2e1e58d220f22254d49d77ae346c3de976887",
+    "targetDigest": "42cd74a16a37d5f934703b9ab663d82e8660dde6d4a5b71ac9e3784b404749c1",
     "humanReview": "pending"
   },
   {
     "id": "guide-avocado",
     "source": "pt-BR",
     "target": "en-US",
-    "sourceDigest": "2c95899ea49a1c61e556cf377778f882d590868dfe8d4103c1b664cd68086a91",
-    "targetDigest": "f7717030bdf1e8c730969591f964c904ac328931d051da7819f1a2eb4c9c3adb",
+    "sourceDigest": "86d408b48287175b3ef8eddbe8454e993ac76c735f156eebd1962478558253d3",
+    "targetDigest": "ea1027c5254a7d52081a6adbe0ed554cd09fcaf591d5ffc59afa5ace4713003a",
     "humanReview": "pending"
   }
 ]

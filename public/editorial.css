@@ -688,3 +688,86 @@ main:has(#weight) .panel {
     font-size: 32px;
   }
 }
+.guide .dish-intro {
+  display: grid;
+  grid-template-columns: 1fr 28%;
+  gap: 5%;
+  align-items: center;
+  margin-block: 28px 0;
+  padding-block-end: 32px;
+  border-bottom: 1px solid #d6d6d6;
+}
+.guide .dish-intro h1 {
+  margin-top: 0;
+}
+.guide .dish-intro .deck {
+  margin: 0;
+}
+.dish-art {
+  display: block;
+  width: 100%;
+  max-width: 270px;
+  justify-self: center;
+}
+.guide .recipe-list a {
+  grid-template-columns: 92px 1fr 28px;
+  align-items: center;
+}
+.guide .recipe-list li {
+  padding-block: 16px 24px;
+}
+.guide .recipe-list p {
+  margin: -10px 20px 0 110px;
+}
+@media (max-width: 760px) {
+  .guide .dish-intro {
+    display: block;
+    padding-bottom: 22px;
+  }
+  .guide .dish-intro .dish-art {
+    width: 148px;
+    margin: 24px auto 0;
+  }
+  .guide .recipe-grid {
+    margin-top: 24px;
+  }
+  .guide .recipe-list a {
+    grid-template-columns: 60px minmax(0, 1fr) 18px;
+    gap: 12px;
+  }
+  .guide .recipe-list p {
+    margin: 12px 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.16s;
+  }
+  .dish-art.rice {
+    view-transition-name: rice;
+  }
+  .dish-art.avocado {
+    view-transition-name: avocado;
+  }
+  .dish-art.papaya {
+    view-transition-name: papaya;
+  }
+  ::view-transition-group(rice),
+  ::view-transition-group(avocado),
+  ::view-transition-group(papaya) {
+    animation-duration: 0.28s;
+    animation-timing-function: ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    display: none;
+  }
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}

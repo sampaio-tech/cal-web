@@ -46,13 +46,45 @@ try {
       });
       async function capture(name) {
         await page.evaluate(() => document.fonts.ready);
-        await page.waitForTimeout(320);
+        await page.evaluate(
+          () =>
+            new Promise((done) =>
+              requestAnimationFrame(() => requestAnimationFrame(done)),
+            ),
+        );
+        await page.waitForFunction(
+          () =>
+            !CSS.supports("selector(:active-view-transition)") ||
+            !document.documentElement.matches(":active-view-transition"),
+        );
+        await page.waitForTimeout(120);
+        await page.evaluate(() =>
+          Promise.all(
+            document
+              .getAnimations()
+              .filter((animation) => animation.timeline === document.timeline)
+              .map((animation) => animation.finished.catch(() => {})),
+          ),
+        );
         assert.equal(
           await page.evaluate(() => document.documentElement.scrollWidth),
           width,
           name,
         );
         if (!before) {
+          const overflow = await page
+            .locator("a,button,input,select,h1,h2,p")
+            .evaluateAll((nodes) =>
+              nodes
+                .filter((n) => {
+                  const r = n.getBoundingClientRect();
+                  return (
+                    r.width > 0 && (r.left < -1 || r.right > innerWidth + 1)
+                  );
+                })
+                .map((n) => n.textContent.slice(0, 40)),
+            );
+          assert.deepEqual(overflow, [], name);
           assert.equal(
             await page.locator("meta[name=robots]").getAttribute("content"),
             "noindex, nofollow",

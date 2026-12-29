@@ -1,3 +1,4 @@
+import { recipeArt } from "./recipe-art.js";
 import { activities, dishes } from "./guide-data.js";
 
 const roots = ["/receitas/", "/en-us/recipes/"];
@@ -92,7 +93,7 @@ function recipe(dish, i, foods) {
     : "Multiplicamos o valor de cada nutriente por 100 g pelo peso do ingrediente em gramas e dividimos por 100. Somamos os resultados e dividimos por dois. Um valor ausente continua desconhecido.";
   const markup = `<article class="guide">
  <a href="${roots[i]}">← ${i ? "Recipes" : "Receitas"}</a>
- <h1>${escape(copy.title)}</h1><p class="deck">${escape(copy.intro)}</p>
+ <div class="dish-intro"><div><h1>${escape(copy.title)}</h1><p class="deck">${escape(copy.intro)}</p></div>${recipeArt(dish.id)}</div>
  <div class="recipe-grid"><section>
  <h2>${ingredientLabel}</h2><ul class="ingredient-list">${ingredients}</ul>
  <p>${citation}</p></section>
@@ -181,7 +182,7 @@ export function renderGuides(render, foods) {
       ? "Three recipes with weighed ingredients and nutrition per serving, calculated from the Brazilian TACO food table."
       : "Três receitas com ingredientes pesados e nutrientes por porção, calculados a partir da tabela brasileira TACO.";
     const links = dishes
-      .map((dish, n) => {
+      .map((dish) => {
         const copy = i ? dish.en : dish.pt;
         const path = roots[i] + copy.slug + "/";
         const { markup, schema } = recipe(dish, i, foods);
@@ -196,7 +197,7 @@ export function renderGuides(render, foods) {
           locale,
           schema,
         );
-        return `<li><a href="${path}"><span>0${n + 1}</span><strong>${copy.title}</strong><span aria-hidden="true">↗</span></a><p>${copy.intro}</p></li>`;
+        return `<li><a href="${path}">${recipeArt(dish.id)}<strong>${copy.title}</strong><span aria-hidden="true">↗</span></a><p>${copy.intro}</p></li>`;
       })
       .join("");
     render(

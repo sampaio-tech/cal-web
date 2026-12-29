@@ -37,6 +37,37 @@ The running tool solves for mean pace, elapsed time or distance assuming constan
 
 ## Design and change control
 
-The visual direction uses system fonts, ink on neutral surfaces, a lime focus area, a contrasting blue focus outline and an original inline scale illustration. Source is locales/scale.svg, viewBox 320 × 300, revision 1, first-party artwork with distribution rights retained by the project. No external asset downloads or third-party marks. Responsive columns collapse at 760 CSS pixels. The form clears stale output, resets measurements on unit changes and announces results without animation. Preserve labeled controls, keyboard paths and visible focus. Review long text, zoom and real mobile keyboards before release.
+See the [visual and motion review](docs/visual-review.md) before editing UI.
+The first-party SVG assets are public/mark.svg (520-square scanner silhouette),
+public/plate.svg (620 × 520 serving illustration), home.js (80-square chapter
+art) and recipe-art.js (220 × 200 dish art). The flat mark is a visual
+candidate. Keep private reference files outside this repository.
+Inter Latin variable is self-hosted from @fontsource-variable/inter 5.2.8
+under the bundled public/inter-license.txt OFL. No proprietary fonts are used.
+
+## Pages preview
+
+[View the preview](https://sampaio-tech.github.io/cal-web/). This is publicly
+readable. Every HTML page including 404 has noindex, nofollow. Do not use
+these tags for confidentiality. There is no preview sitemap. The manual
+GitHub Pages preview workflow runs only on main and does not contact
+Cloudflare. Leave the production switch disabled.
+
+Run npm ci, npm test, npm run verify and node scripts/pages.js in a fresh
+checkout. Serve the pages directory on loopback and visit /cal-web/.
+The generator refuses to mix old and new outputs. Use a fresh working
+directory for each build. The separate Pages subset is pinned to the
+nine cited TACO recipe ingredients (3, 7, 107, 153, 157, 163, 179, 226,
+561) and USDA Branded 1879205. Source rights, edition, original labels,
+gram basis and attribution were checked for this sample. All others stay
+outside the Pages artifact. No database approval or publication flag changes.
+See [catalog checks](docs/catalog-preview.md).
+
+For visual testing run node scripts/review-pages.js with an absolute
+private output directory. Local recording requires Python 3, Chrome and
+the Playwright FFmpeg helper. Append live for read-only checks against
+Pages. The before mode is reserved for a local archive of run 52428609509.
+For rollback restore a reviewed revision via a normal revert, verify it
+and manually run the preview workflow. Do not modify the custom domain.
 
 Each new tool needs primary references, population limits, unit and boundary tests, static explanatory text and a reviewed interactive path. Preserve stable URLs. Articles, public nutrition and exercise search, recipe pages and app store links depend on verified data and destinations.
