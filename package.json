@@ -10,9 +10,13 @@
     "test": "node scripts/editorial.js && node build.js && node --test",
     "review": "node build.js && node scripts/browser.js",
     "editorial": "node scripts/editorial.js",
-    "review:languages": "node build.js && node scripts/browser.js --languages"
+    "review:languages": "node build.js && node scripts/browser.js --languages",
+    "verify": "node scripts/verify-site.js",
+    "assets:dry": "wrangler deploy --config wrangler.json --dry-run"
   },
   "devDependencies": {
-    "playwright-core": "1.56.1"
+    "parse5": "8.1.1",
+    "playwright-core": "1.56.1",
+    "wrangler": "4.177.0"
   }
 }

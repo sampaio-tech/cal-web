@@ -4,20 +4,26 @@ The Brazilian Portuguese directory links to 27 interactive pages in three groups
 
 The [language and market guide](docs/languages.md) covers the English home and BMI calculator, source-language catalog rules and editorial review.
 
+## Delivery
+
+Follow the [GitHub Actions and Cloudflare setup checklist](docs/setup.md) for local checks, environment protection, credentials, first deployment and rollback. Main pushes and pull requests produce checksummed noindex preview artifacts. Production requires a manual main dispatch, an explicit release variable and a protected environment configured by the owner. The release origin is https://macrosecret.com. Wrangler serves static assets from dist with no Worker entry point or DNS configuration. No real deployment is required for CI.
+
 ## Run and review
 
-Use Node 22 or newer. Production HTML, styles, JSON and browser modules have no third-party runtime dependencies.
+Use Node 22.24.0 in a fresh checkout. Production HTML, styles, JSON and browser modules have no third-party runtime dependencies.
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm test
+npm run build
+npm run verify
 npm run review
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ```
 
 Open http://localhost:8080/ and follow the primary action. Browser review requires Python 3 and installed Google Chrome. It covers widths 320, 390, 768 and 1366, comma input, keyboard submission, unit switching, age gating, stale results, overflow and static reference content with scripting disabled. Inspect local captures under node_modules/.review. Responsive Chrome tests do not establish device or screen reader parity.
 
-For a release, set SITE_ORIGIN to the verified HTTPS origin without a trailing slash before running npm run build in a clean checkout. Only dist is intended for static hosting. The default localhost preview blocks indexing. Verify canonical links, JSON-LD, robots, sitemap and cache headers on the target before release. No domain or deployment is configured. Add reciprocal hreflang only with real translations. Split the sitemap by content family when catalogs arrive.
+For a release, set SITE_ORIGIN to the verified HTTPS origin without a trailing slash before running npm run build in a clean checkout. Only dist is intended for static hosting. The default localhost preview blocks indexing. Verify canonical links, JSON-LD, robots, sitemap and cache headers on the target before release. Delivery remains disabled by default. Add reciprocal hreflang only with real translations. Split the sitemap by content family when catalogs arrive.
 
 ## Evidence and limits
 
