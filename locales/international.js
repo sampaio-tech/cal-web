@@ -1,3 +1,4 @@
+import { guidePairs } from "../guides.js";
 import { markets, marketKeys, direction } from "../public/locale.js";
 export const translations = [
   {
@@ -33,7 +34,7 @@ const english = {
   empty: "No preference",
   order: "Priority",
   temporary: "Saved only until you leave this page.",
-  note: "These optional choices set your preferred order for food sources. No catalog is connected yet. We do not use location services. Clear all three choices to forget them.",
+  note: "These optional choices set your preferred order for food sources. We do not use location services. Clear all three choices to forget them.",
   unavailable: "This page is available in English only.",
 };
 const portuguese = {
@@ -49,7 +50,7 @@ const portuguese = {
   empty: "Sem preferência",
   order: "Prioridade",
   temporary: "Disponível apenas nesta página.",
-  note: "As escolhas são opcionais e ordenam a preferência pelas fontes de alimentos. Ainda não há catálogo conectado. Não usamos localização. Para apagar a seleção, deixe os três campos sem preferência.",
+  note: "As escolhas são opcionais e ordenam a preferência pelas fontes de alimentos. Não usamos localização. Para apagar a seleção, deixe os três campos sem preferência.",
   unavailable: "Esta página está disponível apenas em português.",
 };
 const nativeNames = [
@@ -58,11 +59,14 @@ const nativeNames = [
   ["he-IL", "IL"],
   ["ar-SA", "SA"],
 ];
-export function navigation(route, locale, origin) {
+export function navigation(route, locale, origin, previewCatalog = false) {
   const copy = locale === "en-US" ? english : portuguese;
-  const pair = translations.find(
-    (item) => item.source === route || item.path === route,
-  );
+  const pair = [
+    ...translations,
+    ...(previewCatalog
+      ? [...guidePairs, { source: "/alimentos/", path: "/en-us/foods/" }]
+      : []),
+  ].find((item) => item.source === route || item.path === route);
   const alternates = pair
     ? [
         ["pt-BR", pair.source],

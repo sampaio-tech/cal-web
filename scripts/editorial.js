@@ -1,3 +1,4 @@
+import { guidePairs } from "../guides.js";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { translations } from "../locales/international.js";
@@ -36,6 +37,18 @@ const snapshot = translations.map((item) => {
     humanReview: "pending",
   };
 });
+const guides = ["guide-data.js", "guides.js", "public/exercise-table.js"].map(
+  (file) => readFileSync(file, "utf8"),
+);
+for (const item of guidePairs)
+  snapshot.push({
+    id: "guide-" + item.id,
+    source: "pt-BR",
+    target: "en-US",
+    sourceDigest: hash([item.source, guides]),
+    targetDigest: hash([item.path, guides, common]),
+    humanReview: "pending",
+  });
 if (process.argv.includes("--snapshot"))
   console.log(JSON.stringify(snapshot, null, 2));
 else {

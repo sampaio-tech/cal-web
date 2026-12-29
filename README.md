@@ -1,5 +1,7 @@
 # MacroSecret web
 
+See [the local food, recipe and activity preview](docs/catalog-preview.md) for scope, source credits and release checks.
+
 The Brazilian Portuguese directory links to 27 interactive pages in three groups. See [methods and boundaries](docs/calculators.md) for supported populations, units and sources. The blood alcohol tool converts a measured whole-blood result only. Body proportions use measurements. BMI classification starts at age 20.
 
 The [language and market guide](docs/languages.md) covers the English home and BMI calculator, source-language catalog rules and editorial review.

@@ -12,7 +12,9 @@
     "editorial": "node scripts/editorial.js",
     "review:languages": "node build.js && node scripts/browser.js --languages",
     "verify": "node scripts/verify-site.js",
-    "assets:dry": "wrangler deploy --config wrangler.json --dry-run"
+    "assets:dry": "wrangler deploy --config wrangler.json --dry-run",
+    "review:guides": "node build.js && node scripts/review-guides.js",
+    "review:foods": "node build.js && node scripts/browser.js --foods"
   },
   "devDependencies": {
     "parse5": "8.1.1",

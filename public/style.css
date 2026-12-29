@@ -41,12 +41,12 @@ header a {
   font-weight: 650;
   text-decoration: none;
 }
-header a:first-child {
+header > a:first-child {
   font-size: 1.45rem;
   font-weight: 850;
   letter-spacing: -0.07em;
 }
-header a:first-child::before {
+header > a:first-child::before {
   content: "";
   display: inline-block;
   background: var(--accent);

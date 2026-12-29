@@ -1,3 +1,5 @@
+import { guidePairs } from "../guides.js";
+import { generateFoods, marketArtifacts } from "../food-pages.js";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
@@ -42,6 +44,18 @@ const expected = new Map([
   ...translations.map((item) => [item.path, "en-US"]),
 ]);
 assert.equal(expected.size, 30);
+const foodFiles = production ? new Map() : marketArtifacts();
+if (production) assert.equal(catalog.markets, undefined);
+if (!production) {
+  for (const item of guidePairs) {
+    expected.set(item.source, "pt-BR");
+    expected.set(item.path, "en-US");
+  }
+  assert.equal(catalog.markets, "/catalog/markets.json");
+  for (const [file, body] of foodFiles) assert.equal(read(file), body, file);
+  for (const [route, locale] of generateFoods()) expected.set(route, locale);
+}
+
 const languages = [...new Set(expected.values())];
 const locations = (file) =>
   Array.from(
@@ -69,6 +83,16 @@ assert.equal(
 );
 const assets = new Set([
   "style.css",
+  ...(production
+    ? []
+    : [
+        "guide.css",
+        "exercise-table.js",
+        "foods.css",
+        "food-model.js",
+        "food-search.js",
+        "portion.js",
+      ]),
   "body-mass.js",
   "calculator.js",
   "calendar.js",
@@ -85,6 +109,7 @@ const assets = new Set([
 const htmlFile = (path) => path.slice(1) + "index.html";
 const allowed = new Set([
   ...assets,
+  ...foodFiles.keys(),
   ...Array.from(expected.keys(), htmlFile),
   "_headers",
   "robots.txt",
@@ -156,9 +181,11 @@ for (const [route, language] of expected) {
   );
   assert.equal(schema.inLanguage, language);
   assert.equal(schema.url, origin + route);
-  const pair = translations.find(
-    (item) => item.source === route || item.path === route,
-  );
+  const pair = [
+    ...translations,
+    ...guidePairs,
+    { source: "/alimentos/", path: "/en-us/foods/" },
+  ].find((item) => item.source === route || item.path === route);
   const alternates = items.filter((item) => item.rel === "alternate");
   assert.equal(alternates.length, pair ? 3 : 0);
   if (pair)

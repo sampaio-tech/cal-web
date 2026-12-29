@@ -1,0 +1,187 @@
+.guide {
+  max-width: 960px;
+  margin: clamp(28px, 5vw, 72px) auto;
+  overflow-wrap: anywhere;
+}
+.guide h1 {
+  max-width: 22ch;
+}
+.guide .deck {
+  max-width: 58ch;
+  font-size: clamp(1.1rem, 2vw, 1.38rem);
+  line-height: 1.42;
+  margin-bottom: 32px;
+}
+.guide .recipe-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--gap);
+  align-items: start;
+  margin: 40px 0;
+}
+.guide ul,
+.guide ol {
+  padding: 0;
+  margin: 0 0 24px;
+}
+.guide .ingredient-list li a {
+  gap: 16px;
+  align-items: baseline;
+  font-weight: 500;
+}
+.guide .ingredient-list strong,
+.guide .portion dd {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.guide .portion {
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: var(--radius);
+  background: var(--accent);
+}
+.guide .portion h2 {
+  margin: 24px 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+.guide .portion p {
+  margin: 20px 0 0;
+  color: inherit;
+}
+.guide .portion dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  justify-content: space-between;
+  border-block-start: 1px solid #16181240;
+  padding: 12px 0;
+}
+.guide .portion dd {
+  margin: 0;
+  font-weight: 750;
+}
+.guide .method {
+  list-style: decimal;
+  padding-inline-start: 28px;
+}
+.guide .method li {
+  display: list-item;
+  padding: 14px 4px;
+  max-width: 72ch;
+}
+.guide .method li::marker {
+  font-weight: 800;
+  color: var(--ink);
+}
+.guide .recipe-list li {
+  display: block;
+  padding: 24px 0;
+}
+.guide .recipe-list a {
+  display: grid;
+  grid-template-columns: 40px 1fr 28px;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+}
+.guide .recipe-list a span:first-child {
+  background: var(--accent);
+  padding: 6px;
+  border-radius: 12px;
+  text-align: center;
+}
+.guide .recipe-list a strong {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.guide .recipe-list a:hover strong {
+  text-decoration: underline;
+}
+.guide .recipe-list p {
+  margin: 10px 0 0 50px;
+  max-width: 56ch;
+}
+.guide summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 16px 0;
+}
+.guide .citation {
+  margin-top: 32px;
+  font-size: 0.95rem;
+}
+.guide .effort:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: end;
+  background: var(--wash);
+  padding: 20px;
+  border-radius: var(--radius);
+  gap: 14px;
+  margin: 24px 0;
+}
+.guide .effort label,
+.guide .effort button {
+  margin: 0;
+  min-width: 0;
+}
+.guide .efforts {
+  font-variant-numeric: tabular-nums;
+  margin: 24px 0 40px;
+}
+.guide .efforts caption {
+  text-align: start;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+.guide .efforts a {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin: 5px 0;
+}
+.guide .efforts th:not(:first-child),
+.guide .efforts td {
+  text-align: end;
+  white-space: nowrap;
+  padding-inline-start: 12px;
+}
+.guide .efforts td:last-child {
+  font-weight: 750;
+}
+@media (max-width: 720px) {
+  .guide .recipe-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .guide .effort:not([hidden]) {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .guide .effort button {
+    padding: 0 8px;
+    justify-content: center;
+  }
+  .guide .efforts {
+    font-size: 0.94rem;
+  }
+  .guide .efforts th:first-child {
+    padding-inline-end: 0;
+  }
+}
+header nav {
+  display: flex;
+  gap: 0 1rem;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+@media (max-width: 420px) {
+  header nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

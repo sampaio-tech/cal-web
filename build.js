@@ -1,3 +1,6 @@
+import { renderGuides } from "./guides.js";
+import { webFoods } from "./market-data.js";
+import { generateFoods, marketArtifacts } from "./food-pages.js";
 import { exportShards } from "./shards.js";
 import { navigation, translations } from "./locales/international.js";
 import { direction } from "./public/locale.js";
@@ -23,13 +26,19 @@ function escape(value) {
     .replaceAll('"', "&quot;");
 }
 
-export function build(destination, records = [], reviews = []) {
+export function build(
+  destination,
+  records = [],
+  reviews = [],
+  previewCatalog = false,
+) {
   if (
-    existsSync(destination + "/alimentos") ||
-    existsSync(destination + "/en-us/foods") ||
-    (records.length &&
-      existsSync(destination) &&
-      readdirSync(destination).length)
+    !previewCatalog &&
+    (existsSync(destination + "/alimentos") ||
+      existsSync(destination + "/en-us/foods") ||
+      (records.length &&
+        existsSync(destination) &&
+        readdirSync(destination).length))
   ) {
     throw new Error("Food builds require a clean destination");
   }
@@ -43,10 +52,24 @@ export function build(destination, records = [], reviews = []) {
     throw new Error("Provide an HTTPS origin without a trailing slash");
   }
   const preview = address.hostname === "localhost";
+  if (previewCatalog && (!preview || records.length || reviews.length))
+    throw new Error("Food candidates are local preview only");
   const routes = ["/", "/calculadoras/imc/", "/calculadoras/ritmo/"];
   const write = (file, content) =>
     writeFileSync(destination + "/" + file, content);
-  cpSync("public", destination, { recursive: true });
+  const candidateAssets = new Set([
+    "foods.css",
+    "exercise-table.js",
+    "guide.css",
+    "food-model.js",
+    "food-search.js",
+    "portion.js",
+  ]);
+  cpSync("public", destination, {
+    recursive: true,
+    filter: (source) =>
+      previewCatalog || !candidateAssets.has(source.split("/").at(-1)),
+  });
   const entries = [
     { id: "adult-bmi", group: 0, index: 0, path: routes[1] },
     { id: "running-pace", group: 0, index: 5, path: routes[2] },
@@ -98,10 +121,16 @@ export function build(destination, records = [], reviews = []) {
     food,
     markup,
     locale = "pt-BR",
+    extraSchema = {},
   ) {
     if (!coverage.has(locale)) coverage.set(locale, []);
     coverage.get(locale).push(route);
-    const { metadata, settings, copy } = navigation(route, locale, origin);
+    const { metadata, settings, copy } = navigation(
+      route,
+      locale,
+      origin,
+      previewCatalog,
+    );
 
     const url = origin + route;
     const content =
@@ -118,6 +147,7 @@ export function build(destination, records = [], reviews = []) {
       description,
       url,
       inLanguage: locale,
+      ...extraSchema,
     };
     mkdirSync(destination + route, { recursive: true });
     write(
@@ -134,10 +164,11 @@ ${preview ? '<meta name="robots" content="noindex">' : ""}
 <link rel="canonical" href="${url}">
 ${metadata}
 <link rel="stylesheet" href="/style.css">
+${previewCatalog ? '<link rel="stylesheet" href="/foods.css"><link rel="stylesheet" href="/guide.css">' : ""}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 </head>
 <body>
-<header><a href="${copy.root}">MacroSecret</a><a href="${copy.directory}">${copy.tools}</a></header>
+<header><a href="${copy.root}">MacroSecret</a><nav>${previewCatalog ? (locale === "pt-BR" ? '<a href="/alimentos/">Alimentos</a><a href="/receitas/">Receitas</a><a href="/exercicios/">Exercícios</a> ' : '<a href="/en-us/foods/">Foods</a><a href="/en-us/recipes/">Recipes</a><a href="/en-us/exercises/">Exercises</a> ') : ""}<a href="${copy.directory}">${copy.tools}</a></nav></header>
 ${settings}
 <main>${content}</main>
 <footer>MacroSecret <a href="${copy.root}">${copy.home} ↑</a></footer>
@@ -188,6 +219,12 @@ ${settings}
       null,
       "en-US",
     );
+  if (previewCatalog) {
+    mkdirSync(destination + "/catalog/objects", { recursive: true });
+    generateFoods(render);
+    renderGuides(render, webFoods);
+    for (const [name, payload] of marketArtifacts()) write(name, payload);
+  }
   for (const food of foods) {
     routes.push(food.path);
     render(
@@ -250,6 +287,7 @@ ${settings}
   mkdirSync(destination + "/catalog/objects", { recursive: true });
   const shards = exportShards(foods, write);
   const catalog = JSON.stringify({
+    ...(previewCatalog ? { markets: "/catalog/markets.json" } : {}),
     shards,
     schemaVersion: 1,
     foods,
@@ -277,6 +315,8 @@ ${settings}
     "_headers",
     `/catalog/objects/*
   Cache-Control: public, max-age=31536000, immutable
+/catalog/markets.json
+  Cache-Control: public, max-age=0, must-revalidate
 /catalog/manifest.json
   Cache-Control: public, max-age=0, must-revalidate
 `,
@@ -286,5 +326,11 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  build("dist");
+  build(
+    "dist",
+    [],
+    [],
+    !process.env.SITE_ORIGIN ||
+      new URL(process.env.SITE_ORIGIN).hostname === "localhost",
+  );
 }

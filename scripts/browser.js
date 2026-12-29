@@ -1,3 +1,4 @@
+import { reviewFoods } from "./food-review.js";
 import { reviewLanguages } from "./languages.js";
 import { reviewAdditional } from "./additional.js";
 import { chromium } from "playwright-core";
@@ -40,6 +41,12 @@ try {
           fullPage: true,
         });
       };
+      if (process.argv.includes("--foods")) {
+        await reviewFoods(page, origin, check);
+        await page.close();
+        console.log("Foods passed", width);
+        continue;
+      }
       if (process.argv.includes("--languages")) {
         await reviewLanguages(page, origin, check);
         await page.close();
@@ -135,6 +142,7 @@ try {
         assert.match(await result.innerText(), /gestação/);
       }
       await reviewAdditional(page, origin, check);
+      await reviewFoods(page, origin, check);
       await reviewLanguages(page, origin, check);
       await page.close();
       console.log("Passed", width);
@@ -146,7 +154,14 @@ try {
     await staticPage.goto(origin + "/en-us/calculators/bmi/");
     assert.equal(await staticPage.locator("tbody tr").count(), 6);
     assert.ok(await staticPage.locator("button").isDisabled());
-    console.log("Static English and Portuguese tables passed");
+    await staticPage.goto(origin + "/alimentos/taco-3/");
+    assert.equal(
+      await staticPage.locator("#energy").innerText(),
+      "128,258 kcal",
+    );
+    await staticPage.goto(origin + "/alimentos/brasil/");
+    assert.equal(await staticPage.locator(".listing a").count(), 20);
+    console.log("Static English and Portuguese tables and food pages passed");
   } finally {
     await browser.close();
   }

@@ -1,3 +1,5 @@
+import { guidePairs } from "../guides.js";
+import { generateFoods } from "../food-pages.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -33,9 +35,16 @@ test("explicit markets outrank current and origin without inferred defaults", ()
   );
 });
 test("reciprocal alternates only for translated pages", () => {
+  const count = (locale) =>
+    guidePairs.length +
+    Array.from(generateFoods().values()).filter((value) => value === locale)
+      .length;
   const english = read("sitemap-en-US.xml");
-  assert.equal(english.match(/<url>/g).length, 2);
-  assert.equal(read("sitemap-pt-BR.xml").match(/<url>/g).length, 28);
+  assert.equal(english.match(/<url>/g).length, 2 + count("en-US"));
+  assert.equal(
+    read("sitemap-pt-BR.xml").match(/<url>/g).length,
+    28 + count("pt-BR"),
+  );
   assert.equal(read("sitemap.xml").match(/<sitemap>/g).length, 2);
   for (const [source, target] of [
     ["", "en-us/"],

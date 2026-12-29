@@ -59,7 +59,10 @@ jobs:
         if: steps.mode.outputs.production == 'true'
         env:
           SITE_ORIGIN: https://macrosecret.com
-        run: npm run build && npm run verify -- --production
+        run: |
+          mv dist "$RUNNER_TEMP/checked-preview"
+          npm run build
+          npm run verify -- --production
       - run: npm run assets:dry
       - name: Checksum verified output
         id: bundle
