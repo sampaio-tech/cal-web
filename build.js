@@ -1,3 +1,4 @@
+import { pictogram } from "./pictograms.js";
 import { icon, withSymbols } from "./icons.js";
 import { home, headingArt } from "./home.js";
 import { renderGuides } from "./guides.js";
@@ -98,6 +99,7 @@ export function build(
                 ? '<a href="' +
                   links.get(name) +
                   '">' +
+                  pictogram(links.get(name)) +
                   name +
                   '<span aria-hidden="true">↗</span></a>'
                 : name) +
@@ -151,6 +153,18 @@ export function build(
           .slice(content.indexOf("<section id="))
           .replace("<section id=", '<section class="directory" id=');
     }
+    if (/^\/(calculadoras|en-us\/calculators)\//.test(route))
+      content = content
+        .replace("<h1>", pictogram(route, "tool-art") + "<h1>")
+        .replace(
+          '<div class="estimate"><h3>',
+          '<div class="estimate">' + pictogram(route, "result-art") + "<h3>",
+        );
+    if (route === "/en-us/")
+      content = content.replace(
+        `<li><a href="/en-us/calculators/bmi/">`,
+        (link) => link + pictogram("bmi"),
+      );
     const chapter = headingArt(route);
     if (chapter) content = content.replace("<h1>", chapter + "<h1>");
     const schema = {

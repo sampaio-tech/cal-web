@@ -1,3 +1,4 @@
+import { pictogram } from "./pictograms.js";
 import { icon } from "./icons.js";
 import { recipeArt } from "./recipe-art.js";
 import { activities, dishes } from "./guide-data.js";
@@ -183,7 +184,7 @@ function activityPage(i, activity) {
     .slice(0, 3);
   const markup = `<article class="guide activity">
  <nav aria-label="${i ? "Breadcrumb" : "Caminho"}"><a href="${i ? "/en-us/" : "/"}">MacroSecret</a> / <a href="${training[i]}">${i ? "Exercises" : "Exercícios"}</a></nav>
- <h1>${name}</h1><p class="deck">${value} MET · ${i ? "Adults aged 20–59 outside pregnancy" : "Adultos de 20 a 59 anos fora da gestação"}</p>
+ ${pictogram(code, "chapter")}<h1>${name}</h1><p class="deck">${value} MET · ${i ? "Adults aged 20–59 outside pregnancy" : "Adultos de 20 a 59 anos fora da gestação"}</p>
  ${effortForm(i)}
  <table class="efforts"><caption>${i ? "Example for 70 kg and 30 minutes" : "Exemplo para 70 kg e 30 minutos"}</caption><thead><tr><th>${i ? "Intensity" : "Intensidade"}</th><th>MET</th><th>kcal</th></tr></thead><tbody><tr data-met="${met}"><th scope="row">${met < 3 ? (i ? "Light" : "Leve") : met < 6 ? (i ? "Moderate" : "Moderada") : i ? "Vigorous" : "Vigorosa"}</th><td>${value}</td><td>${format(met * 35, i)}</td></tr></tbody></table>
  <h2>${i ? "How duration changes the estimate" : "Como a duração afeta a estimativa"}</h2>
@@ -202,7 +203,7 @@ function exerciseTable(i) {
   const rows = activities
     .map(
       ([code, met, slug, pt, en]) =>
-        `<tr data-met="${met}"><th scope="row"><a class="activity-name" href="${activityPath(code, i)}">${i ? en : pt}</a><a href="https://pacompendium.com/${slug}/">${i ? "Source" : "Fonte"} · ${code}</a></th><td>${format(met, i)}</td><td>${format(met * 35, i)}</td></tr>`,
+        `<tr data-met="${met}"><th scope="row"><a class="activity-name" href="${activityPath(code, i)}">${pictogram(code)}${i ? en : pt}</a><a href="https://pacompendium.com/${slug}/">${i ? "Source" : "Fonte"} · ${code}</a></th><td>${format(met, i)}</td><td>${format(met * 35, i)}</td></tr>`,
     )
     .join("");
   const markup = `<article class="guide"><h1>${title}</h1><p class="deck">${description}</p>
